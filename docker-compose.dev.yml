@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mapche-dev-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mapche}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mapche_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-mapche}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - mapche_dev_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mapche} -d ${POSTGRES_DB:-mapche}"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  mapche_dev_pgdata:

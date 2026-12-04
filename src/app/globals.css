@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ink: #07090F;
+  --bg-canvas: #090B12;
+  --bg-map: #0E131F;
+  --bg-hud: rgba(17, 21, 34, 0.95);
+  --bg-raised: #191F33;
+  --bg-building: #232B42;
+
+  --text-primary: #F4F6FB;
+  --text-secondary: #C4CEE3;
+  --text-muted: #94A0BE;
+
+  --vice-magenta-btn: #B81259;
+  --vice-magenta-pill: #FF4D97;
+  --vice-magenta-text: #FF85B8;
+  --vice-magenta-rim: #FF2A85;
+
+  --electric-cyan: #00E5FF;
+  --electric-cyan-text: #38ECFF;
+
+  --sunset-amber: #FF9E44;
+  --sunset-amber-text: #FFB36B;
+  --sunset-gold: #FFD166;
+
+  --vv-height: 100dvh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Vazirmatn Variable', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss01" 1;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-telemetry {
+  font-family: 'Chakra Petch', ui-monospace, monospace;
+  font-feature-settings: "ss01" 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display-fa {
+  font-family: 'Lalezar', 'Vazirmatn Variable', sans-serif;
+}
+
+/* Chamfered HUD container: dual-polygon border so 45-degree corners never break */
+.hud-chamfer-box {
+  position: relative;
+  overflow: visible;
+}
+
+.hud-chamfer-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(56, 236, 255, 0.34);
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.hud-chamfer-bg::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-hud);
+  clip-path: polygon(
+    9.5px 0,
+    100% 0,
+    100% calc(100% - 9.5px),
+    calc(100% - 9.5px) 100%,
+    0 100%,
+    0 9.5px
+  );
+}
+
+.hud-chamfer-bg-magenta {
+  background: rgba(255, 42, 133, 0.48);
+}
+
+.hud-focus:focus-visible {
+  outline: 2px solid var(--electric-cyan);
+  outline-offset: 2px;
+}
+
+/* Map stage crispness & counter-scaling */
+.map-blip-counter {
+  transform: translate(-50%, -50%) scale(calc(1 / var(--map-scale, 1)));
+  transform-origin: center center;
+}
+
+@keyframes gta-radar-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.72);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.25);
+    opacity: 0;
+  }
+}
+
+@keyframes gta-radar-pulse-secondary {
+  0% {
+    transform: translate(-50%, -50%) scale(0.65);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.65);
+    opacity: 0;
+  }
+}
+
+.animate-radar-pulse {
+  animation: gta-radar-pulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-radar-pulse-secondary {
+  animation: gta-radar-pulse-secondary 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite 0.32s;
+}
+
+/* GTA 6 HUD neon laser sweep (runs once on boot) */
+@keyframes hud-laser-sweep {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+.animate-hud-laser-sweep {
+  animation: hud-laser-sweep 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Leonida Sunset animated top border on location dossier */
+@keyframes neon-horizon-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.leonida-horizon-bar {
+  background: linear-gradient(90deg, #ff2a85, #ff9e44, #00e5ff, #b678ff, #ff2a85);
+  background-size: 250% 100%;
+  animation: neon-horizon-flow 6s ease infinite;
+}
+
+/* Static Leonida dusk ambient vignette */
+.leonida-dusk-vignette {
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    transparent 52%,
+    rgba(184, 18, 89, 0.09) 82%,
+    rgba(7, 9, 15, 0.56) 100%
+  );
+}
+
+/* Opt-in Retro Scanline Mode + subtle VHS tracking sweep (GPU transform only, zero backdrop-filter) */
+.leonida-retro-scanlines {
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 229, 255, 0.04) 0px,
+      rgba(0, 229, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(255, 42, 133, 0.16) 100%);
+}
+
+@keyframes vhs-horizon-scan {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.35;
+  }
+  88% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.leonida-vhs-beam {
+  pointer-events: none;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.55), rgba(255, 42, 133, 0.55), transparent);
+  animation: vhs-horizon-scan 5.5s linear infinite;
+}
+
+/* Hide scrollbars on horizontal category chip rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar-pulse,
+  .animate-radar-pulse-secondary {
+    animation: none !important;
+    opacity: 0.45 !important;
+  }
+  .animate-hud-laser-sweep,
+  .leonida-horizon-bar,
+  .leonida-vhs-beam {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

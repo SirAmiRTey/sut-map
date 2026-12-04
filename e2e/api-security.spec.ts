@@ -1,0 +1,303 @@
+import { expect, test } from '@playwright/test';
+import {
+  makeLandscapeJpegBuffer,
+  makeOversizedBuffer,
+  makePngPixelBombBuffer,
+  makeSpoofElfBuffer,
+  makeSpoofHtmlBuffer,
+} from './fixtures/media';
+
+test.describe('API, Security, Upload Hardening & Seed Integrity', () => {
+  test('Public API health, curated seed integrity (interesting-places, LIB/CHE/JAKOZ published, DIN alias)', async ({
+    request,
+  }) => {
+    const health = await request.get('/api/health');
+    expect(health.status()).toBe(200);
+    const hj = await health.json();
+    expect(hj.ok).toBe(true);
+
+    const mapRes = await request.get('/api/map-data');
+    expect(mapRes.status()).toBe(200);
+    const mapData = (await mapRes.json()) as {
+      categories: Array<{ slug: string }>;
+      locations: Array<{
+        slug: string;
+        pdf_code: string | null;
+        aliases: string[];
+        is_published: boolean;
+        x_norm: number;
+        y_norm: number;
+      }>;
+    };
+
+    expect(mapData.categories.length).toBeGreaterThanOrEqual(8);
+    expect(mapData.categories.some((c) => c.slug === 'interesting-places')).toBe(true);
+    expect(mapData.categories.some((c) => c.slug === 'food-dining')).toBe(true);
+    expect(mapData.categories.some((c) => c.slug === 'parking')).toBe(false);
+    expect(mapData.locations.length).toBeGreaterThanOrEqual(80);
+    expect(mapData.locations.some((l) => l.slug === 'jakoz')).toBe(true);
+    expect(mapData.locations.some((l) => l.slug === 'main-gate-landmark')).toBe(true);
+    expect(mapData.locations.some((l) => l.slug === 'ibn-sina-plaza')).toBe(true);
+
+    for (const loc of mapData.locations) {
+      expect(loc.is_published).toBe(true);
+      expect(loc.x_norm).toBeGreaterThanOrEqual(0);
+      expect(loc.x_norm).toBeLessThanOrEqual(1);
+      expect(loc.y_norm).toBeGreaterThanOrEqual(0);
+      expect(loc.y_norm).toBeLessThanOrEqual(1);
+      expect(loc.slug.startsWith('p-')).toBe(false);
+      expect(loc.slug.startsWith('atm-')).toBe(false);
+      if (loc.slug === 'din') {
+        expect(loc.aliases).toContain('سلف مرکزی');
+      } else {
+        expect(loc.aliases).toEqual([]);
+      }
+    }
+
+    // Unknown slug returns 404 publicly, while LIB, CHE and JAKOZ are published
+    expect((await request.get('/api/locations/nonexistent-e2e-draft')).status()).toBe(404);
+    expect((await request.get('/api/locations/lib')).status()).toBe(200);
+    expect((await request.get('/api/locations/jakoz')).status()).toBe(200);
+    const cheRes = await request.get('/api/locations/che');
+    expect(cheRes.status()).toBe(200);
+    const cheJson = await cheRes.json();
+    expect(cheJson.location.official_name).toContain('دانشکده مهندسی شیمی');
+
+    // Short code search boost & SQL/XSS safety
+    const cmpRes = await request.get('/api/locations?q=CMP');
+    expect(cmpRes.status()).toBe(200);
+    const cmpJson = await cmpRes.json();
+    expect(cmpJson.locations[0].pdf_code).toBe('CMP');
+
+    const code1Res = await request.get('/api/locations?q=1');
+    expect(code1Res.status()).toBe(200);
+    const code1Json = await code1Res.json();
+    expect(code1Json.locations[0].pdf_code).toBe('1');
+
+    const xssRes = await request.get(`/api/locations?q=${encodeURIComponent("' OR 1=1;-- <script>alert(1)</script>")}`);
+    expect(xssRes.status()).toBe(200);
+  });
+
+  test('NAT-safe (ip, username) rate limiter, inactive admin, CSRF Origin, and Export RBAC', async ({
+    request,
+    playwright,
+  }) => {
+    // Unauthenticated probes
+    expect((await request.get('/api/admin/locations')).status()).toBe(401);
+    expect((await request.get('/api/admin/export')).status()).toBe(401);
+    expect((await request.get('/api/admin/users')).status()).toBe(401);
+    expect((await request.get('/api/auth/me')).status()).toBe(401);
+
+    // Inactive admin blocked
+    const inactiveRes = await request.post('/api/auth/login', {
+      headers: { 'X-Real-IP': '10.99.1.5' },
+      data: { username: 'e2e_inactive', password: 'E2eInactivePass!2026' },
+    });
+    expect(inactiveRes.status()).toBe(403);
+
+    // NAT-safe test: lock e2e_editor on unique IP without locking e2e_superadmin on SAME IP!
+    const natIp = `10.${Math.floor(Math.random() * 200) + 20}.${Math.floor(Math.random() * 200) + 20}.10`;
+    for (let i = 0; i < 8; i++) {
+      const fail = await request.post('/api/auth/login', {
+        headers: { 'X-Real-IP': natIp },
+        data: { username: 'e2e_editor', password: 'WrongPassword!' },
+      });
+      expect(fail.status()).toBe(401);
+    }
+
+    const lockedAttempt = await request.post('/api/auth/login', {
+      headers: { 'X-Real-IP': natIp },
+      data: { username: 'e2e_editor', password: 'E2eEditorPass!2026' },
+    });
+    expect(lockedAttempt.status()).toBe(429);
+
+    // Different user on identical NAT IP succeeds!
+    const otherUserOk = await request.post('/api/auth/login', {
+      headers: { 'X-Real-IP': natIp },
+      data: { username: 'e2e_superadmin', password: 'E2eSuperPass!2026' },
+    });
+    expect(otherUserOk.status()).toBe(200);
+
+    // CSRF origin check on authenticated session
+    const csrfFail = await request.post('/api/admin/categories', {
+      headers: { Origin: 'https://evil.attacker' },
+      data: { slug: 'csrf-bad', name_fa: 'تست' },
+    });
+    expect(csrfFail.status()).toBe(403);
+
+    // Superadmin export succeeds (200) & Admin Users RBAC + self-deactivation 400 guard
+    const exportOk = await request.get('/api/admin/export');
+    expect(exportOk.status()).toBe(200);
+
+    const usersRes = await request.get('/api/admin/users');
+    expect(usersRes.status()).toBe(200);
+    const usersJson = (await usersRes.json()) as {
+      users: Array<{ id: number; username: string; role: string }>;
+    };
+    const selfAdmin = usersJson.users.find((u) => u.username === 'e2e_superadmin');
+    expect(selfAdmin).toBeDefined();
+    const selfDeactivate = await request.patch(`/api/admin/users/${selfAdmin!.id}`, {
+      data: { isActive: false },
+    });
+    expect(selfDeactivate.status()).toBe(400);
+
+    // Editor export & admin users forbidden (403) using fresh context + clean IP
+    const editorCtx = await playwright.request.newContext({
+      baseURL: process.env.BASE_URL ?? 'http://127.0.0.1:3010',
+    });
+    const edLogin = await editorCtx.post('/api/auth/login', {
+      headers: {
+        'X-Real-IP': `10.${Math.floor(Math.random() * 200) + 20}.${Math.floor(Math.random() * 200) + 20}.22`,
+      },
+      data: { username: 'e2e_editor', password: 'E2eEditorPass!2026' },
+    });
+    expect(edLogin.status()).toBe(200);
+    const edExport = await editorCtx.get('/api/admin/export');
+    expect(edExport.status()).toBe(403);
+    const edUsers = await editorCtx.get('/api/admin/users');
+    expect(edUsers.status()).toBe(403);
+    await editorCtx.dispose();
+
+    // IP burst cap (60 failed logins across distinct usernames on one IP -> 429)
+    const burstIp = `10.${Math.floor(Math.random() * 200) + 20}.${Math.floor(Math.random() * 200) + 20}.99`;
+    for (let i = 0; i < 60; i++) {
+      const r = await request.post('/api/auth/login', {
+        headers: { 'X-Real-IP': burstIp },
+        data: { username: `spray_${i}`, password: 'WrongPassword!' },
+      });
+      expect(r.status()).toBe(401);
+    }
+    const burstBlocked = await request.post('/api/auth/login', {
+      headers: { 'X-Real-IP': burstIp },
+      data: { username: 'e2e_superadmin', password: 'E2eSuperPass!2026' },
+    });
+    expect(burstBlocked.status()).toBe(429);
+    expect(Number(burstBlocked.headers()['retry-after'])).toBeGreaterThan(0);
+  });
+
+  test('Upload hardening (415 spoof, 413 >10MB, 422 pixel-bomb, traversal block) & 409 category delete', async ({
+    playwright,
+  }) => {
+    const api = await playwright.request.newContext({
+      baseURL: process.env.BASE_URL ?? 'http://127.0.0.1:3010',
+    });
+
+    const login = await api.post('/api/auth/login', {
+      headers: { 'X-Real-IP': '10.99.0.55' },
+      data: { username: 'e2e_superadmin', password: 'E2eSuperPass!2026' },
+    });
+    expect(login.status()).toBe(200);
+
+    const runId = Date.now().toString(36);
+    const catA = await (
+      await api.post('/api/admin/categories', {
+        data: { slug: `e2e-seca-${runId}`, name_fa: `دسته الف ${runId}` },
+      })
+    ).json();
+    const catB = await (
+      await api.post('/api/admin/categories', {
+        data: { slug: `e2e-secb-${runId}`, name_fa: `دسته ب ${runId}` },
+      })
+    ).json();
+
+    const pinRes = await api.post('/api/admin/locations', {
+      data: {
+        slug: `e2e-secpin-${runId}`,
+        official_name: `پین تست امنیت ${runId}`,
+        category_id: catA.category.id,
+        x_norm: 0.5,
+        y_norm: 0.5,
+        is_published: false,
+      },
+    });
+    expect(pinRes.status()).toBe(201);
+    const pinId = (await pinRes.json()).location.id;
+
+    try {
+      // 415 Spoofed HTML & ELF
+      const htmlSpoof = await api.post(`/api/admin/locations/${pinId}/photos`, {
+        multipart: {
+          files: {
+            name: 'spoof.jpg',
+            mimeType: 'image/jpeg',
+            buffer: makeSpoofHtmlBuffer(),
+          },
+        },
+      });
+      expect(htmlSpoof.status()).toBe(415);
+
+      const elfSpoof = await api.post(`/api/admin/locations/${pinId}/photos`, {
+        multipart: {
+          files: {
+            name: 'elf.webp',
+            mimeType: 'image/webp',
+            buffer: makeSpoofElfBuffer(),
+          },
+        },
+      });
+      expect(elfSpoof.status()).toBe(415);
+
+      // 413 Oversized > 10MB
+      const oversized = await api.post(`/api/admin/locations/${pinId}/photos`, {
+        multipart: {
+          files: {
+            name: 'big.jpg',
+            mimeType: 'image/jpeg',
+            buffer: makeOversizedBuffer(),
+          },
+        },
+      });
+      expect(oversized.status()).toBe(413);
+
+      // 422 Pixel bomb (100MP > 40MP)
+      const bomb = await api.post(`/api/admin/locations/${pinId}/photos`, {
+        multipart: {
+          files: {
+            name: 'bomb.png',
+            mimeType: 'image/png',
+            buffer: makePngPixelBombBuffer(),
+          },
+        },
+      });
+      expect([415, 422]).toContain(bomb.status());
+
+      // Valid JPEG upload succeeds & serves immutable WebP
+      const validUp = await api.post(`/api/admin/locations/${pinId}/photos`, {
+        multipart: {
+          files: {
+            name: 'valid.jpg',
+            mimeType: 'image/jpeg',
+            buffer: await makeLandscapeJpegBuffer(),
+          },
+        },
+      });
+      expect(validUp.status()).toBe(201);
+      const upJson = await validUp.json();
+      const photoUrl: string = upJson.photos[0].url;
+      expect(photoUrl).toMatch(/^\/api\/uploads\/locations\/\d+\/[a-f0-9-]+-display\.webp$/);
+
+      const imgRes = await api.get(photoUrl);
+      expect(imgRes.status()).toBe(200);
+      expect(imgRes.headers()['content-type']).toContain('image/webp');
+      expect(imgRes.headers()['cache-control']).toContain('immutable');
+
+      // Path traversal blocked
+      expect((await api.get('/api/uploads/..%2F..%2Fetc%2Fpasswd')).status()).toBeGreaterThanOrEqual(400);
+      expect((await api.get('/api/uploads/locations/1/script.js')).status()).toBe(400);
+
+      // 409 Safe Category Delete -> Reassign -> Delete
+      const delBusy = await api.delete(`/api/admin/categories/${catA.category.id}`);
+      expect(delBusy.status()).toBe(409);
+
+      const reassign = await api.post(`/api/admin/categories/${catA.category.id}/reassign`, {
+        data: { targetCategoryId: catB.category.id, deleteSource: true },
+      });
+      expect(reassign.status()).toBe(200);
+    } finally {
+      await api.delete(`/api/admin/locations/${pinId}`).catch(() => {});
+      await api.delete(`/api/admin/categories/${catA.category.id}`).catch(() => {});
+      await api.delete(`/api/admin/categories/${catB.category.id}`).catch(() => {});
+      await api.dispose();
+    }
+  });
+});

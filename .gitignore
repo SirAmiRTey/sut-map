@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+data/uploads/
+playwright-report/
+test-results/
+graphify-out/
+.venv/
+__pycache__/
+*.tsbuildinfo
+*.log
+next-env.d.ts
