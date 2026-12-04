@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
@@ -43,15 +44,17 @@ interface MapViewportProps {
   onMapClickNorm?: (xNorm: number, yNorm: number) => void;
   placeMode?: boolean;
   children?: React.ReactNode;
+  screenOverlay?: React.ReactNode;
   className?: string;
 }
 
 export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(function MapViewport(
-  { onViewportChange, onMapClickNorm, placeMode = false, children, className = '' },
+  { onViewportChange, onMapClickNorm, placeMode = false, children, screenOverlay, className = '' },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const screenOverlayRef = useRef<HTMLDivElement | null>(null);
   const transformRef = useRef<ReactZoomPanPinchRef | null>(null);
 
   const [containerSize, setContainerSize] = useState<{ w: number; h: number }>({ w: 375, h: 812 });
@@ -62,7 +65,6 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
   const hasInitializedRef = useRef(false);
   const measuredOnceRef = useRef(false);
   const prevDimsRef = useRef<{ cw: number; ch: number; sw: number; sh: number } | null>(null);
-  const lastThrottleRef = useRef<number>(0);
   const throttleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const currentStateRef = useRef<{ scale: number; positionX: number; positionY: number }>({
     scale: 1,
@@ -136,8 +138,35 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
     [baseFitScale, containerSize.h, containerSize.w, stageDisplayH, stageDisplayW],
   );
 
+  const syncOverlayPins = useCallback(
+    (scale: number, posX: number, posY: number) => {
+      const overlay = screenOverlayRef.current;
+      if (!overlay) return;
+      const sw = stageDisplayW * scale;
+      const sh = stageDisplayH * scale;
+      const nodes = overlay.children;
+      for (let i = 0; i < nodes.length; i++) {
+        const el = nodes[i] as HTMLElement;
+        const xn = Number(el.dataset.normX);
+        const yn = Number(el.dataset.normY);
+        if (!Number.isFinite(xn) || !Number.isFinite(yn)) continue;
+        const x = posX + xn * sw;
+        const y = posY + yn * sh;
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      }
+    },
+    [stageDisplayH, stageDisplayW],
+  );
+
+  useLayoutEffect(() => {
+    const s = currentStateRef.current;
+    syncOverlayPins(s.scale, s.positionX, s.positionY);
+  });
+
   const emitSnapshot = useCallback(
     (scale: number, posX: number, posY: number, immediate = false) => {
+      syncOverlayPins(scale, posX, posY);
+
       const apply = () => {
         const snap = computeSnapshot(scale, posX, posY);
         setLodActive(scale > 1.35);
@@ -145,23 +174,34 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
         onViewportChange?.(snap);
       };
 
-      const now = performance.now();
-      if (immediate || now - lastThrottleRef.current >= 70) {
-        lastThrottleRef.current = now;
+      const nextLod = scale > 1.35;
+      if (nextLod) {
+        setLodActive((prev) => (prev ? prev : true));
+      }
+
+      if (immediate) {
         if (throttleTimerRef.current) {
           clearTimeout(throttleTimerRef.current);
           throttleTimerRef.current = null;
         }
         apply();
-      } else if (!throttleTimerRef.current) {
-        throttleTimerRef.current = setTimeout(() => {
-          throttleTimerRef.current = null;
-          lastThrottleRef.current = performance.now();
-          apply();
-        }, 70);
+        return;
       }
+
+      // Defer React clustering/tile updates until gesture settles (trailing 130ms fallback)
+      if (throttleTimerRef.current) {
+        clearTimeout(throttleTimerRef.current);
+      }
+      throttleTimerRef.current = setTimeout(() => {
+        throttleTimerRef.current = null;
+        const latest = currentStateRef.current;
+        const snap = computeSnapshot(latest.scale, latest.positionX, latest.positionY);
+        setLodActive(latest.scale > 1.35);
+        setViewportRectNorm(snap.viewportRectNorm);
+        onViewportChange?.(snap);
+      }, 130);
     },
-    [computeSnapshot, onViewportChange],
+    [computeSnapshot, onViewportChange, syncOverlayPins],
   );
 
   const syncStageCssScale = useCallback((scale: number) => {
@@ -230,7 +270,7 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
         targetPos.x - start.positionX,
         targetPos.y - start.positionY,
       );
-      const duration = opts?.durationMs ?? (dist > 300 ? 580 : 450);
+      const duration = opts?.durationMs ?? (dist > 300 ? 440 : 340);
       const startTime = performance.now();
 
       // Parabolic dip on long jumps
@@ -396,10 +436,15 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
       className={`relative h-full w-full overflow-hidden bg-[radial-gradient(ellipse_at_center,_#121A2D_0%,_#090B12_76%)] select-none ${
         placeMode ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing'
       } ${className}`}
-      onWheel={() => cancelFlyTo()}
-      onTouchStart={() => cancelFlyTo()}
+      onWheel={(e) => {
+        if (!screenOverlayRef.current?.contains(e.target as Node)) cancelFlyTo();
+      }}
+      onTouchStart={(e) => {
+        if (!screenOverlayRef.current?.contains(e.target as Node)) cancelFlyTo();
+      }}
     >
-      <TransformWrapper
+      <div className="relative z-0 h-full w-full">
+        <TransformWrapper
         ref={transformRef}
         initialScale={1}
         minScale={0.95}
@@ -446,6 +491,7 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
                 height: `${stageDisplayH}px`,
                 aspectRatio: `${W_CANON} / ${H_CANON}`,
                 transform: 'translateZ(0)',
+                willChange: 'transform',
               } as React.CSSProperties
             }
           >
@@ -477,11 +523,22 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
               <OuterStreetsOverlay />
             </div>
 
-            {/* Layer z-3: Interactive Blip Markers & Clusters */}
-            <div className="absolute inset-0 z-[3]">{children}</div>
+            {/* Layer z-3: Interactive Blip Markers & Clusters (admin stage-space mode only) */}
+            {children && <div className="absolute inset-0 z-[3]">{children}</div>}
           </div>
         </TransformComponent>
-      </TransformWrapper>
+        </TransformWrapper>
+      </div>
+
+      {screenOverlay !== undefined && (
+        <div
+          ref={screenOverlayRef}
+          data-testid="screen-pin-overlay"
+          className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+        >
+          {screenOverlay}
+        </div>
+      )}
     </div>
   );
 });

@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { getBlipIconDef, resolveBlipKey } from '@/lib/blip-catalog';
+import { getCachedBlipUrl, loadCompositedBlipUrl } from '@/lib/blip-cache';
 
 interface BlipIconProps {
   iconKey: string;
@@ -16,6 +17,28 @@ export function BlipIcon({ iconKey, color, pdfCode, size = 32, className = '' }:
   const resolvedKey = resolveBlipKey(iconKey);
   const def = getBlipIconDef(resolvedKey);
   const effectiveColor = color || def.defaultColor;
+
+  const [compositedUrl, setCompositedUrl] = useState<string | null>(() =>
+    typeof window !== 'undefined' && resolvedKey !== 'mission_letter'
+      ? getCachedBlipUrl(resolvedKey, effectiveColor)
+      : null,
+  );
+
+  useEffect(() => {
+    if (resolvedKey === 'mission_letter') return;
+    const cached = getCachedBlipUrl(resolvedKey, effectiveColor);
+    if (cached) {
+      setCompositedUrl(cached);
+      return;
+    }
+    let cancelled = false;
+    void loadCompositedBlipUrl(resolvedKey, effectiveColor).then((url) => {
+      if (!cancelled) setCompositedUrl(url);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [effectiveColor, resolvedKey]);
 
   if (resolvedKey === 'mission_letter') {
     const codeText = (pdfCode || '★').slice(0, 3).toUpperCase();
@@ -50,32 +73,17 @@ export function BlipIcon({ iconKey, color, pdfCode, size = 32, className = '' }:
   }
 
   return (
-    <span
-      className={`relative inline-block shrink-0 select-none ${className}`}
+    <img
+      src={compositedUrl ?? `/blips/outline/${resolvedKey}.png`}
+      alt=""
+      width={size}
+      height={size}
+      decoding="async"
+      draggable={false}
       style={{ width: size, height: size }}
+      className={`inline-block shrink-0 object-contain select-none ${className}`}
       aria-hidden="true"
-    >
-      <img
-        src={`/blips/outline/${resolvedKey}.png`}
-        alt=""
-        draggable={false}
-        className="pointer-events-none absolute inset-0 h-full w-full object-contain select-none"
-      />
-      <span
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundColor: effectiveColor,
-          WebkitMaskImage: `url(/blips/fill/${resolvedKey}.png)`,
-          maskImage: `url(/blips/fill/${resolvedKey}.png)`,
-          WebkitMaskSize: 'contain',
-          maskSize: 'contain',
-          WebkitMaskRepeat: 'no-repeat',
-          maskRepeat: 'no-repeat',
-          WebkitMaskPosition: 'center',
-          maskPosition: 'center',
-        }}
-      />
-    </span>
+    />
   );
 }
 

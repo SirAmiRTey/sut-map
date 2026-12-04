@@ -62,6 +62,12 @@ export function StudentMapShell({
   const coLocatedCloseRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  }, []);
+
+  useEffect(() => {
     if (coLocatedList) {
       coLocatedCloseRef.current?.focus();
     }
@@ -214,7 +220,7 @@ export function StudentMapShell({
     (cluster: RenderedClusterNode) => {
       playGtaMenuClick(sfxEnabled);
       triggerHaptic(10);
-      if (cluster.isCoLocated || viewport.scale >= 4.6) {
+      if ((cluster.isCoLocated && viewport.scale >= 1.6) || viewport.scale >= 4.6) {
         setCoLocatedList(cluster.locations);
         return;
       }
@@ -295,9 +301,11 @@ export function StudentMapShell({
     <main className="relative h-[100dvh] w-full overflow-hidden bg-[#090B12]">
       <LeonidaSplash skipByDefault={Boolean(initialSelectedSlug)} />
 
-      {/* Map Viewport */}
-      <MapViewport ref={mapRef} onViewportChange={setViewport}>
-        {renderNodes.map((node) => {
+      {/* Map Viewport with GPU screen-space pin overlay (zero mid-drag re-renders) */}
+      <MapViewport
+        ref={mapRef}
+        onViewportChange={setViewport}
+        screenOverlay={renderNodes.map((node) => {
           if (node.kind === 'cluster') {
             const leadLoc = node.locations[0];
             const dotColors = Array.from(new Set(node.locations.map((l) => l.blip_color))).slice(0, 3);
@@ -307,17 +315,15 @@ export function StudentMapShell({
                 type="button"
                 data-testid="map-cluster"
                 data-count={node.count}
+                data-norm-x={node.x_norm}
+                data-norm-y={node.y_norm}
                 aria-label={`${node.count} مکان توی این محدوده`}
                 title={`${node.count} مکان توی این محدوده — کلیک کن تا باز بشه`}
                 onClick={(e) => {
                   e.stopPropagation();
                   handleClusterTap(node);
                 }}
-                style={{
-                  left: `${node.x_norm * 100}%`,
-                  top: `${node.y_norm * 100}%`,
-                }}
-                className="map-blip-counter hud-focus no-map-pan absolute flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-150 hover:scale-110 active:scale-95"
+                className="hud-focus no-map-pan pointer-events-auto absolute top-0 left-0 flex h-11 w-11 items-center justify-center rounded-full"
               >
                 {node.isCoLocated ? (
                   <>
@@ -329,13 +335,13 @@ export function StudentMapShell({
                     />
                     <span
                       dir="ltr"
-                      className="font-telemetry absolute top-0.5 left-0.5 flex h-4 min-w-4 items-center justify-center rounded-full border border-[#07090F] bg-[#FF4D97] px-1 text-[10px] font-extrabold text-[#07090F] shadow-md"
+                      className="font-telemetry absolute top-0.5 left-0.5 flex h-4 min-w-4 items-center justify-center rounded-full border border-[#07090F] bg-[#FF4D97] px-1 text-[10px] font-extrabold text-[#07090F]"
                     >
                       {node.count}
                     </span>
                   </>
                 ) : (
-                  <span className="inline-flex h-7 items-center gap-1 rounded-full border border-[#00E5FF]/85 bg-[#090B12]/95 px-2 shadow-[0_0_12px_rgba(0,229,255,0.35)]">
+                  <span className="inline-flex h-7 items-center gap-1 rounded-full border border-[#00E5FF]/85 bg-[#090B12]/95 px-2">
                     <span className="flex items-center -space-x-1" aria-hidden="true">
                       {dotColors.map((c) => (
                         <span
@@ -361,12 +367,12 @@ export function StudentMapShell({
           return (
             <div
               key={loc.slug}
+              data-norm-x={loc.x_norm}
+              data-norm-y={loc.y_norm}
               style={{
-                left: `${loc.x_norm * 100}%`,
-                top: `${loc.y_norm * 100}%`,
                 zIndex: isSelected ? 25 : loc.min_zoom_tier === 1 ? 12 : 10,
               }}
-              className="map-blip-counter absolute"
+              className="pointer-events-none absolute top-0 left-0"
             >
               {isSelected && <RadarPulse color={loc.blip_color} />}
 
@@ -381,7 +387,7 @@ export function StudentMapShell({
                   e.stopPropagation();
                   selectLocation(loc, false);
                 }}
-                className="hud-focus no-map-pan relative flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-150 hover:scale-115 active:scale-95"
+                className="hud-focus no-map-pan pointer-events-auto relative flex h-11 w-11 items-center justify-center rounded-full active:scale-95"
               >
                 {isSelected && <LockOnReticle />}
                 {isLetterBlip ? (
@@ -393,8 +399,8 @@ export function StudentMapShell({
                   />
                 ) : (
                   <span
-                    className={`flex items-center justify-center rounded-full bg-[#090B12]/80 p-[3px] shadow-[0_2px_8px_rgba(0,0,0,0.65)] ring-1 ${
-                      isSelected ? 'ring-[#00E5FF]' : 'ring-white/20'
+                    className={`flex items-center justify-center rounded-full bg-[#090B12]/88 p-[3px] border ${
+                      isSelected ? 'border-[#00E5FF]' : 'border-white/25'
                     }`}
                   >
                     <BlipIcon
@@ -410,7 +416,7 @@ export function StudentMapShell({
               {node.showLabel && (
                 <div
                   data-testid="map-pin-label"
-                  className={`pointer-events-none absolute left-1/2 -translate-x-1/2 truncate font-semibold whitespace-nowrap shadow-md ${
+                  className={`pointer-events-none absolute left-1/2 -translate-x-1/2 truncate font-semibold whitespace-nowrap ${
                     isZoomedOut
                       ? 'top-[calc(50%+15px)] max-w-[118px] rounded-full px-1.5 py-[1px] text-[9.5px] sm:max-w-[168px] sm:text-[10.5px]'
                       : 'top-[calc(50%+19px)] max-w-[196px] rounded px-2 py-0.5 text-[11px]'
@@ -426,7 +432,7 @@ export function StudentMapShell({
             </div>
           );
         })}
-      </MapViewport>
+      />
 
       {/* Static Leonida Dusk Vignette */}
       <div className="leonida-dusk-vignette absolute inset-0 z-10" aria-hidden="true" />
