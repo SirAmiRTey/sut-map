@@ -7,9 +7,9 @@ export const CLUSTER_RADIUS_PX = 20;
 export const MAX_DOM_PINS = 60;
 
 export function getClusterRadiusForScale(scale: number): number {
-  if (scale < 1.15) return 30;
-  if (scale >= 1.8) return 18;
-  return 22;
+  if (scale < 1.15) return 26;
+  if (scale >= 1.8) return 17;
+  return 21;
 }
 
 export function getSectorForNorm(xNorm: number, yNorm: number): string {
@@ -84,16 +84,11 @@ export function computeDeclutteredNodes({
   activeCategorySlug,
   selectedSlug,
 }: DeclutterParams): MapRenderNode[] {
-  // 1. Zoom Tier + Category Bypass + Selected Override
-  const maxAllowedTier = scale >= 2.75 ? 3 : scale >= 1.75 ? 2 : 1;
-
-  const eligible = locations.filter((loc) => {
-    if (loc.slug === selectedSlug) return true;
-    if (activeCategorySlug) {
-      return loc.category_slug === activeCategorySlug;
-    }
-    return loc.min_zoom_tier <= maxAllowedTier;
-  });
+  // 1. All published locations participate at all zoom levels (landmarks prioritized in clustering)
+  //    so zoomed-out users immediately see full campus coverage instead of hidden blind spots.
+  const eligible = activeCategorySlug
+    ? locations.filter((loc) => loc.slug === selectedSlug || loc.category_slug === activeCategorySlug)
+    : locations;
 
   // 2. Viewport Culling (with generous margin so pins near edges don't pop)
   const inView = viewportRectNorm
@@ -108,11 +103,11 @@ export function computeDeclutteredNodes({
       })
     : eligible;
 
-  // Sort by selection + priority desc + id asc
+  // Sort by selection + tier asc (Tier 1 anchors first) + priority desc + id asc
   const sorted = [...inView].sort((a, b) => {
     if (a.slug === selectedSlug) return -1;
     if (b.slug === selectedSlug) return 1;
-    return b.priority - a.priority || a.id - b.id;
+    return a.min_zoom_tier - b.min_zoom_tier || b.priority - a.priority || a.id - b.id;
   });
 
   const pxPerNormX = W_CANON * stageScreenScale;
@@ -214,8 +209,8 @@ export function computeDeclutteredNodes({
     return {
       left: sx - labelW / 2 - padX,
       right: sx + labelW / 2 + padX,
-      top: sy + 20 - padY,
-      bottom: sy + 44 + padY,
+      top: sy + 13 - padY,
+      bottom: sy + 42 + padY,
     };
   };
 

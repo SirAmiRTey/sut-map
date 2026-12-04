@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { LayoutList, Search, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, LayoutList, Search, X } from 'lucide-react';
 import type { PublicCategoryDTO, PublicLocationDTO } from '@/lib/map-data';
 import { scoreLocationMatch } from '@/lib/persian-normalize';
 import { BlipIcon } from '@/components/blips/BlipIcon';
@@ -54,6 +54,44 @@ export function SearchHud({
   const [activeIdx, setActiveIdx] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const [railOverflow, setRailOverflow] = useState<{ canPrev: boolean; canNext: boolean }>({
+    canPrev: false,
+    canNext: false,
+  });
+
+  const updateRailOverflow = useCallback(() => {
+    const el = railRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    if (maxScroll <= 4) {
+      setRailOverflow({ canPrev: false, canNext: false });
+      return;
+    }
+    // In RTL, scrollLeft starts at 0 (right/start) and becomes negative as you scroll toward left/end
+    const scrolled = Math.abs(el.scrollLeft);
+    setRailOverflow({
+      canPrev: scrolled > 4,
+      canNext: scrolled < maxScroll - 4,
+    });
+  }, []);
+
+  useEffect(() => {
+    updateRailOverflow();
+    const el = railRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(updateRailOverflow);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [categories.length, updateRailOverflow]);
+
+  const scrollRailBy = (direction: 'prev' | 'next') => {
+    const el = railRef.current;
+    if (!el) return;
+    // In RTL: 'prev' scrolls toward right (+180), 'next' scrolls toward left (-180)
+    const delta = direction === 'prev' ? 190 : -190;
+    el.scrollBy({ left: delta, behavior: 'smooth' });
+  };
 
   // Sync mobile visualViewport height for virtual keyboard safe dropdown height
   useEffect(() => {
@@ -201,7 +239,7 @@ export function SearchHud({
       initial={{ opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-2 px-3 pt-3 sm:px-4 md:max-w-[580px]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-2 px-3 pt-3 sm:px-4 md:max-w-[740px] lg:max-w-[860px]"
     >
       {/* Row 1: Full-width Search Box on mobile; Search + Pause Index side-by-side on >= sm */}
       <div className="pointer-events-auto flex w-full items-center gap-2">
@@ -334,14 +372,37 @@ export function SearchHud({
         <div className="hidden sm:block">{pauseButton}</div>
       </div>
 
-      {/* Row 2: On mobile (< sm), pinned Pause Index button + scrollable category chips rail */}
-      <div className="pointer-events-auto flex w-full items-center gap-2">
+      {/* Row 2: On mobile (< sm), pinned Pause Index button + scrollable category chips rail (with desktop wheel & arrows) */}
+      <div className="pointer-events-auto flex w-full items-center gap-1.5">
         <div className="shrink-0 sm:hidden">{pauseButton}</div>
+        {railOverflow.canPrev && (
+          <button
+            type="button"
+            aria-label="اسکرول دسته‌بندی‌ها به راست"
+            onClick={() => scrollRailBy('prev')}
+            className="hud-focus hidden h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#38ECFF]/35 bg-[#111522]/95 text-[#38ECFF] shadow-md transition-colors hover:border-[#00E5FF] hover:bg-[#191F33] sm:flex"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        )}
         <div
+          ref={railRef}
+          onScroll={updateRailOverflow}
+          onWheel={(e) => {
+            const el = railRef.current;
+            if (!el || el.scrollWidth <= el.clientWidth + 2) return;
+            if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && e.deltaY !== 0) {
+              el.scrollBy({ left: -e.deltaY, behavior: 'auto' });
+            }
+          }}
           className="no-scrollbar flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-0.5 pe-4"
           style={{
-            WebkitMaskImage: 'linear-gradient(to left, transparent 0px, black 18px, black 100%)',
-            maskImage: 'linear-gradient(to left, transparent 0px, black 18px, black 100%)',
+            WebkitMaskImage: railOverflow.canNext
+              ? 'linear-gradient(to left, transparent 0px, black 18px, black 100%)'
+              : undefined,
+            maskImage: railOverflow.canNext
+              ? 'linear-gradient(to left, transparent 0px, black 18px, black 100%)'
+              : undefined,
           }}
           role="group"
           aria-label="فیلتر دسته‌بندی مکان‌ها"
@@ -377,6 +438,16 @@ export function SearchHud({
             );
           })}
         </div>
+        {railOverflow.canNext && (
+          <button
+            type="button"
+            aria-label="اسکرول دسته‌بندی‌ها به چپ"
+            onClick={() => scrollRailBy('next')}
+            className="hud-focus hidden h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#38ECFF]/35 bg-[#111522]/95 text-[#38ECFF] shadow-md transition-colors hover:border-[#00E5FF] hover:bg-[#191F33] sm:flex"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+        )}
       </div>
     </motion.div>
   );

@@ -91,6 +91,16 @@ test.describe('Student Desktop UX (1440x900)', () => {
     await page.keyboard.press('Escape');
     await expect(pauseDialog).toBeHidden();
 
+    // Desktop category filter bar horizontal scroll arrows + wheel support on narrower desktop viewport
+    await page.setViewportSize({ width: 780, height: 800 });
+    const nextCatBtn = page.getByRole('button', { name: 'اسکرول دسته‌بندی‌ها به چپ' });
+    await expect(nextCatBtn).toBeVisible();
+    await nextCatBtn.click();
+    await page.waitForTimeout(250);
+    const gatesBtn = page.getByRole('button', { name: 'سردرها و مترو' });
+    await gatesBtn.click();
+    await expect(gatesBtn).toHaveAttribute('aria-pressed', 'true');
+
     await context.close();
   });
 

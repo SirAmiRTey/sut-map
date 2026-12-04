@@ -35,13 +35,13 @@ export function BlipIcon({ iconKey, color, pdfCode, size = 32, className = '' }:
           dominantBaseline="central"
           fill={effectiveColor}
           stroke="#07090F"
-          strokeWidth={codeText.length >= 3 ? 4.4 : 5}
+          strokeWidth={codeText.length >= 3 ? 3.8 : 4.4}
           strokeLinejoin="round"
           paintOrder="stroke fill"
           fontFamily="Chakra Petch, Impact, sans-serif"
           fontWeight="800"
-          letterSpacing="-0.5"
-          fontSize={codeText.length >= 3 ? '14.5' : codeText.length === 2 ? '18.5' : '23'}
+          letterSpacing="-0.4"
+          fontSize={codeText.length >= 3 ? '14' : codeText.length === 2 ? '18' : '22'}
         >
           {codeText}
         </text>

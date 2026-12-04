@@ -78,4 +78,23 @@ describe('map-geometry zoom-out & decluttering', () => {
       expect(nodes[0].count).toBe(2);
     }
   });
+
+  it('includes Tier 2 and Tier 3 locations at 1.0x overview so no marked POI is hidden', () => {
+    const locations = [
+      makeLoc({ id: 1, slug: 'landmark', min_zoom_tier: 1, x_norm: 0.2, y_norm: 0.2 }),
+      makeLoc({ id: 2, slug: 'cafe', min_zoom_tier: 2, x_norm: 0.5, y_norm: 0.5 }),
+      makeLoc({ id: 3, slug: 'atm', min_zoom_tier: 3, x_norm: 0.8, y_norm: 0.8 }),
+    ];
+
+    const nodes = computeDeclutteredNodes({
+      locations,
+      scale: 1.0,
+      stageScreenScale: 0.3,
+      viewportRectNorm: { minX: 0, maxX: 1, minY: 0, maxY: 1 },
+      activeCategorySlug: null,
+      selectedSlug: null,
+    });
+
+    expect(nodes).toHaveLength(3);
+  });
 });

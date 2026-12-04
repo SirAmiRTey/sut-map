@@ -281,7 +281,14 @@ export function StudentMapShell({
   );
 
   const hideThumbHudOnSheet = selectedLocation !== null && sheetSnap !== 'peek';
-  const isZoomedOut = viewport.scale <= 1.15;
+  const isZoomedOut = viewport.scale <= 1.2;
+
+  const getBlipVisualSize = (tier: number, isSelected: boolean): number => {
+    if (isSelected) return viewport.scale <= 1.25 ? 28 : viewport.scale < 2.2 ? 32 : 34;
+    if (viewport.scale <= 1.25) return tier === 1 ? 21 : 17;
+    if (viewport.scale < 2.2) return tier === 1 ? 25 : 21;
+    return tier === 1 ? 29 : 24;
+  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -293,6 +300,7 @@ export function StudentMapShell({
         {renderNodes.map((node) => {
           if (node.kind === 'cluster') {
             const leadLoc = node.locations[0];
+            const dotColors = Array.from(new Set(node.locations.map((l) => l.blip_color))).slice(0, 3);
             return (
               <button
                 key={node.id}
@@ -317,19 +325,27 @@ export function StudentMapShell({
                       iconKey={leadLoc.icon_key}
                       color={leadLoc.blip_color}
                       pdfCode={leadLoc.pdf_code}
-                      size={isZoomedOut ? 26 : 30}
+                      size={isZoomedOut ? 22 : 26}
                     />
                     <span
                       dir="ltr"
-                      className="font-telemetry absolute -top-0.5 -left-0.5 flex h-4 min-w-4 items-center justify-center rounded-full border border-[#07090F] bg-[#FF4D97] px-1 text-[10px] font-extrabold text-[#07090F] shadow-md"
+                      className="font-telemetry absolute top-0.5 left-0.5 flex h-4 min-w-4 items-center justify-center rounded-full border border-[#07090F] bg-[#FF4D97] px-1 text-[10px] font-extrabold text-[#07090F] shadow-md"
                     >
                       {node.count}
                     </span>
                   </>
                 ) : (
-                  <span className="relative flex h-9 min-w-9 items-center justify-center rounded-full border-2 border-[#00E5FF] bg-[#090B12]/95 px-2 shadow-[0_0_14px_rgba(0,229,255,0.45)]">
-                    <span className="pointer-events-none absolute -inset-1 rounded-full border border-[#FF4D97]/50" />
-                    <span dir="ltr" className="font-telemetry text-xs font-extrabold text-[#38ECFF]">
+                  <span className="inline-flex h-7 items-center gap-1 rounded-full border border-[#00E5FF]/85 bg-[#090B12]/95 px-2 shadow-[0_0_12px_rgba(0,229,255,0.35)]">
+                    <span className="flex items-center -space-x-1" aria-hidden="true">
+                      {dotColors.map((c) => (
+                        <span
+                          key={c}
+                          className="h-2 w-2 rounded-full ring-1 ring-[#090B12]"
+                          style={{ backgroundColor: c }}
+                        />
+                      ))}
+                    </span>
+                    <span dir="ltr" className="font-telemetry text-[11px] font-extrabold text-[#F4F6FB]">
                       {node.count}
                     </span>
                   </span>
@@ -340,13 +356,15 @@ export function StudentMapShell({
 
           const loc = node.location;
           const isSelected = loc.slug === selectedSlug;
+          const visualSize = getBlipVisualSize(loc.min_zoom_tier, isSelected);
+          const isLetterBlip = loc.icon_key === 'mission_letter';
           return (
             <div
               key={loc.slug}
               style={{
                 left: `${loc.x_norm * 100}%`,
                 top: `${loc.y_norm * 100}%`,
-                zIndex: isSelected ? 25 : 10,
+                zIndex: isSelected ? 25 : loc.min_zoom_tier === 1 ? 12 : 10,
               }}
               className="map-blip-counter absolute"
             >
@@ -366,21 +384,40 @@ export function StudentMapShell({
                 className="hud-focus no-map-pan relative flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-150 hover:scale-115 active:scale-95"
               >
                 {isSelected && <LockOnReticle />}
-                <BlipIcon
-                  iconKey={loc.icon_key}
-                  color={loc.blip_color}
-                  pdfCode={loc.pdf_code}
-                  size={isSelected ? 36 : isZoomedOut ? 26 : 32}
-                />
+                {isLetterBlip ? (
+                  <BlipIcon
+                    iconKey={loc.icon_key}
+                    color={loc.blip_color}
+                    pdfCode={loc.pdf_code}
+                    size={visualSize}
+                  />
+                ) : (
+                  <span
+                    className={`flex items-center justify-center rounded-full bg-[#090B12]/80 p-[3px] shadow-[0_2px_8px_rgba(0,0,0,0.65)] ring-1 ${
+                      isSelected ? 'ring-[#00E5FF]' : 'ring-white/20'
+                    }`}
+                  >
+                    <BlipIcon
+                      iconKey={loc.icon_key}
+                      color={loc.blip_color}
+                      pdfCode={loc.pdf_code}
+                      size={visualSize}
+                    />
+                  </span>
+                )}
               </button>
 
               {node.showLabel && (
                 <div
                   data-testid="map-pin-label"
-                  className={`pointer-events-none absolute top-[calc(100%-2px)] left-1/2 max-w-[200px] -translate-x-1/2 truncate rounded px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap shadow-md ${
+                  className={`pointer-events-none absolute left-1/2 -translate-x-1/2 truncate font-semibold whitespace-nowrap shadow-md ${
+                    isZoomedOut
+                      ? 'top-[calc(50%+15px)] max-w-[118px] rounded-full px-1.5 py-[1px] text-[9.5px] sm:max-w-[168px] sm:text-[10.5px]'
+                      : 'top-[calc(50%+19px)] max-w-[196px] rounded px-2 py-0.5 text-[11px]'
+                  } ${
                     isSelected
                       ? 'border border-[#00E5FF] bg-[#07090F] text-[#38ECFF]'
-                      : 'border border-white/15 bg-[#090B12]/92 text-[#F4F6FB]'
+                      : 'border border-white/15 bg-[#090B12]/90 text-[#F4F6FB]'
                   }`}
                 >
                   {loc.official_name}
