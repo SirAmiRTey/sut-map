@@ -1,33 +1,91 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import mapMeta from '../../../public/map-assets/map-meta.json';
 
 interface LeonidaSplashProps {
   skipByDefault?: boolean;
 }
 
+interface AssetReadiness {
+  map: boolean;
+  blips: boolean;
+  radar: boolean;
+}
+
 const BOOT_PHRASES = [
-  'روشن کردن رادار پردیس...',
+  'بارگذاری نقشه پایه پردیس...',
   'چیدن دانشکده‌ها، سلف و کافه‌ها...',
-  'علامت‌گذاری پاتوق‌های باحال شریف...',
+  'همگام‌سازی فونت‌ها و رادار بخش‌ها...',
   'نقشه آماده گشت‌زنیه!',
 ];
+
+const CORE_BLIPS = [
+  'gate_checkpoint',
+  'print_copy',
+  'subway_metro',
+  'food_burger',
+  'park_palm',
+  'auditorium',
+  'shoe_store',
+  'trophy_award',
+] as const;
+
+const BLIP_VERSION = '20261205b';
+const MIN_DISPLAY_MS = 1950;
+const MAX_SAFETY_MS = 3400;
+const EXIT_DURATION_MS = 300;
+
+function preloadImage(src: string): Promise<void> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = 'async';
+    const done = () => resolve();
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(done, done);
+      } else {
+        done();
+      }
+    };
+    img.onerror = done;
+    img.src = src;
+  });
+}
 
 export function LeonidaSplash({ skipByDefault = false }: LeonidaSplashProps) {
   const [visible, setVisible] = useState(!skipByDefault);
   const [exiting, setExiting] = useState(false);
-  const [progress, setProgress] = useState(14);
+  const [progress, setProgress] = useState(6);
   const [phraseIdx, setPhraseIdx] = useState(0);
+  const [readiness, setReadiness] = useState<AssetReadiness>({
+    map: false,
+    blips: false,
+    radar: false,
+  });
+
+  const dismissedRef = useRef(false);
+  const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const dismiss = React.useCallback(() => {
+    if (dismissedRef.current) return;
+    dismissedRef.current = true;
     try {
       sessionStorage.setItem('sharif_map_booted', '1');
     } catch {
       // ignore storage errors
     }
     setExiting(true);
-    setTimeout(() => setVisible(false), 240);
+    dismissTimerRef.current = setTimeout(() => setVisible(false), EXIT_DURATION_MS);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (dismissTimerRef.current) {
+        clearTimeout(dismissTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -50,39 +108,115 @@ export function LeonidaSplash({ skipByDefault = false }: LeonidaSplashProps) {
       // ignore
     }
 
+    let cancelled = false;
+    const readyState: AssetReadiness = { map: false, blips: false, radar: false };
+
+    const markReady = (key: keyof AssetReadiness) => {
+      if (cancelled || readyState[key]) return;
+      readyState[key] = true;
+      setReadiness({ ...readyState });
+    };
+
+    // 1. Base campus map image
+    const baseSrc = mapMeta.baseImage?.src ?? '/map-assets/base-1024.webp';
+    void preloadImage(baseSrc).then(() => markReady('map'));
+
+    // 2. Core radar blip sprites
+    void Promise.all(
+      CORE_BLIPS.map((key) => preloadImage(`/blips/outline/${key}.png?v=${BLIP_VERSION}`)),
+    ).then(() => markReady('blips'));
+
+    // 3. Fonts & document load readiness
+    const fontsReady =
+      typeof document !== 'undefined' && document.fonts?.ready
+        ? document.fonts.ready.then(() => undefined).catch(() => undefined)
+        : Promise.resolve();
+
+    const docReady =
+      typeof document !== 'undefined' && document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            if (typeof window === 'undefined') {
+              resolve();
+              return;
+            }
+            window.addEventListener('load', () => resolve(), { once: true });
+          });
+
+    void Promise.all([fontsReady, docReady]).then(() => markReady('radar'));
+
     const start = performance.now();
-    const durationMs = 950;
     let rafId = 0;
+    let holdTimer: ReturnType<typeof setTimeout> | null = null;
+    let currentProgress = 6;
+    let finishing = false;
 
     const tick = (now: number) => {
+      if (cancelled || dismissedRef.current) return;
+
       const elapsed = now - start;
-      const ratio = Math.min(1, elapsed / durationMs);
-      const eased = 1 - Math.pow(1 - ratio, 2.2);
-      setProgress(Math.round(14 + eased * 86));
-      setPhraseIdx(
-        ratio < 0.28 ? 0 : ratio < 0.58 ? 1 : ratio < 0.85 ? 2 : 3,
-      );
-      if (ratio < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        setTimeout(dismiss, 140);
+      const timeRatio = Math.min(1, elapsed / MIN_DISPLAY_MS);
+      // Smooth, even progression across the minimum display window (no early 75% spike)
+      const timeCap =
+        elapsed <= MIN_DISPLAY_MS
+          ? 6 + (timeRatio * 0.85 + Math.pow(timeRatio, 1.4) * 0.15) * 86
+          : Math.min(97, 92 + ((elapsed - MIN_DISPLAY_MS) / (MAX_SAFETY_MS - MIN_DISPLAY_MS)) * 5);
+
+      const assetScore =
+        (readyState.map ? 34 : 12) +
+        (readyState.blips ? 33 : 8) +
+        (readyState.radar ? 33 : 8);
+
+      const allReady = readyState.map && readyState.blips && readyState.radar;
+      const canComplete = elapsed >= MIN_DISPLAY_MS && (allReady || elapsed >= MAX_SAFETY_MS);
+
+      if (canComplete) {
+        if (!finishing) {
+          finishing = true;
+          setProgress(100);
+          setPhraseIdx(3);
+          setReadiness({ map: true, blips: true, radar: true });
+          holdTimer = setTimeout(dismiss, 220);
+        }
+        return;
       }
+
+      const target = Math.min(timeCap, assetScore);
+      currentProgress = Math.max(
+        currentProgress,
+        currentProgress + (target - currentProgress) * 0.18,
+      );
+      const rounded = Math.min(98, Math.round(currentProgress));
+      setProgress(rounded);
+      setPhraseIdx(rounded < 32 ? 0 : rounded < 65 ? 1 : 2);
+
+      rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      if (holdTimer) clearTimeout(holdTimer);
+    };
   }, [dismiss, skipByDefault]);
 
   if (!visible) return null;
+
+  const stageChips: Array<{ key: keyof AssetReadiness; label: string }> = [
+    { key: 'map', label: 'نقشه پایه' },
+    { key: 'blips', label: 'آیکون‌ها و مکان‌ها' },
+    { key: 'radar', label: 'فونت و رادار' },
+  ];
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           data-testid="leonida-splash"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: exiting ? 0 : 1 }}
-          transition={{ duration: 0.24, ease: 'easeOut' }}
+          initial={{ opacity: 1, scale: 1 }}
+          animate={exiting ? { opacity: 0, scale: 1.03 } : { opacity: 1, scale: 1 }}
+          transition={{ duration: EXIT_DURATION_MS / 1000, ease: 'easeOut' }}
           onClick={dismiss}
           className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#07090F] px-6 select-none ${
             exiting ? 'pointer-events-none' : 'cursor-pointer'
@@ -97,6 +231,21 @@ export function LeonidaSplash({ skipByDefault = false }: LeonidaSplashProps) {
             }}
             aria-hidden="true"
           />
+
+          {/* Subtle Rotating Radar Ring */}
+          <div
+            className="pointer-events-none absolute h-72 w-72 rounded-full border border-[#38ECFF]/15 sm:h-96 sm:w-96"
+            aria-hidden="true"
+          >
+            <div
+              className="h-full w-full animate-spin rounded-full"
+              style={{
+                animationDuration: '4.5s',
+                background:
+                  'conic-gradient(from 0deg, rgba(0,229,255,0.18) 0deg, rgba(0,229,255,0) 65deg, transparent 360deg)',
+              }}
+            />
+          </div>
 
           {/* Subtle Neon Perspective Grid */}
           <div
@@ -156,7 +305,7 @@ export function LeonidaSplash({ skipByDefault = false }: LeonidaSplashProps) {
             </p>
 
             {/* Chamfered Progress Bar */}
-            <div className="mt-7 w-full max-w-xs space-y-2">
+            <div className="mt-7 w-full max-w-xs space-y-2.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-medium text-[#FF85B8]">{BOOT_PHRASES[phraseIdx]}</span>
                 <span dir="ltr" className="font-telemetry font-bold text-[#38ECFF]">
@@ -168,6 +317,31 @@ export function LeonidaSplash({ skipByDefault = false }: LeonidaSplashProps) {
                   className="leonida-horizon-bar h-full rounded-full transition-[width] duration-75"
                   style={{ width: `${progress}%` }}
                 />
+              </div>
+
+              {/* Real Asset Readiness Indicators */}
+              <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+                {stageChips.map((chip) => {
+                  const done = readiness[chip.key];
+                  return (
+                    <span
+                      key={chip.key}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
+                        done
+                          ? 'border-[#34E89E]/45 bg-[#34E89E]/12 text-[#8EF5C9]'
+                          : 'border-white/10 bg-[#111522]/75 text-[#8E9BB8]'
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          done ? 'bg-[#34E89E]' : 'animate-pulse bg-[#38ECFF]'
+                        }`}
+                      />
+                      <span>{chip.label}</span>
+                      {done && <span aria-hidden="true">✓</span>}
+                    </span>
+                  );
+                })}
               </div>
             </div>
 
