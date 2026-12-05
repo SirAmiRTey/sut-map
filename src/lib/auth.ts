@@ -38,8 +38,6 @@ export async function verifyPassword(passwordHash: string, password: string): Pr
 
 export function getClientIpFromHeaders(hdrs: Headers): string {
   if (process.env.TRUST_PROXY === 'true') {
-    const cfIp = hdrs.get('cf-connecting-ip')?.trim();
-    if (cfIp) return cfIp;
     const xRealIp = hdrs.get('x-real-ip')?.trim();
     if (xRealIp) return xRealIp;
     const xff = hdrs.get('x-forwarded-for');

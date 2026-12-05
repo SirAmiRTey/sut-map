@@ -99,8 +99,8 @@
 
 ```mermaid
 flowchart LR
-    Client["کاربر / مهاجم"] -->|"HTTPS Only"| CF["Cloudflare WAF & DDoS Edge"]
-    CF -->|"CF-Connecting-IP + TLS 1.2/1.3"| Nginx["Nginx Reverse Proxy\n(limit_req, limit_conn, Slowloris Guard)"]
+    Client["کاربر / مهاجم"] -->|"HTTPS Only (TLS 1.2/1.3)"| FW["UFW Firewall + Fail2ban + SYN Cookies"]
+    FW -->|"Port 443"| Nginx["Nginx Reverse Proxy\n(limit_req, limit_conn, Slowloris Guard)"]
     Nginx -->|"127.0.0.1 Keepalive"| App["Next.js Container\n(read_only, cap_drop: ALL, 768MB RAM)"]
     App -->|"Drizzle Parameterized"| PG["PostgreSQL 16\n(read_only, cap_drop: ALL, 512MB RAM)"]
 ```
@@ -112,7 +112,7 @@ flowchart LR
 
 | لایه | مکانیزم‌های دفاعی |
 |---|---|
-| **لبه و Nginx** | بازیابی IP واقعی پشت کلادفلر (`set_real_ip_from` + `CF-Connecting-IP`)، محدودیت نرخ چندلایه (`login`: `10r/m`، `api`: `60r/m`، `ssr`: `120r/m`، `static`: `30r/s`، `admin`: `30r/m`) با کد `429`، سقف `30` کانکشن هم‌زمان به ازای هر IP، تایم‌اوت‌های ضد Slowloris (`10s–15s` + `reset_timedout_connection`)، سقف حجم بدنه `1M` (و `25M` فقط برای مسیر آپلود) و مسدودسازی فایل‌های مخفی (`/.env`, `/.git`). |
+| **لبه، فایروال و Nginx** | گواهی Let's Encrypt با TLS 1.2/1.3، مخفی‌سازی نسخه سرور (`server_tokens off`)، محدودیت نرخ چندلایه (`login`: `10r/m`، `api`: `60r/m`، `ssr`: `120r/m`، `static`: `30r/s`، `admin`: `30r/m`) با کد `429`، سقف `25` کانکشن هم‌زمان به ازای هر IP، تایم‌اوت‌های ضد Slowloris (`10s–15s` + `reset_timedout_connection`)، سقف حجم بدنه `1M` (و `25M` فقط برای مسیر آپلود) و مسدودسازی اسکنرها و فایل‌های مخفی (`/.env`, `/.git`, `.php`). |
 | **هدرها و کلاینت** | `Content-Security-Policy` سخت‌گیرانه، `Strict-Transport-Security` (HSTS)، `X-Frame-Options: DENY`، `X-Content-Type-Options: nosniff`، `Referrer-Policy`، تجمیع هدرها در [`nginx/security-headers.conf`](nginx/security-headers.conf) بدون حذف در بلوک‌های استاتیک، و فراردهی کامل کاراکترهای خطرناک در `JSON-LD` (`safeJsonLd`). |
 | **Docker & Runtime** | فایل‌سیستم `read_only: true`، حذف تمام قابلیت‌های هسته (`cap_drop: ALL`)، `no-new-privileges:true`، سقف حافظه (`768m` اپلیکیشن / `512m` دیتابیس)، سقف پردازنده و PID، چرخش خودکار لاگ (`10m × 5`)، مالکیت `root:root` روی کدهای اجرایی و محدودیت هیپ `--max-old-space-size=512`. |
 | **احراز هویت و CSRF** | هش رمز عبور با `Argon2id`، کوکی `HttpOnly` / `SameSite=Lax` با پیش‌فرض `Secure: true` در پروداکشن، جلوگیری از افشای نام کاربری با تایمینگ یکسان و خطای `401`، ابطال تمام سشن‌های دیگر پس از تغییر رمز، بررسی دقیق `Origin`/`Referer`، و محدودساز نرخ مقاوم در برابر جعل هدر با سقف حافظه LRU. |
@@ -218,4 +218,4 @@ pnpm test:e2e    # تست‌های جامع Playwright در موبایل، دس�
    docker exec mapche-prod-app node dist-cli/migrate.cjs
    docker exec mapche-prod-app node dist-cli/seed.cjs
    ```
-4. کپی [`nginx/security-headers.conf`](nginx/security-headers.conf) در `/etc/nginx/snippets/security-headers.conf`، اتصال سایت از قالب [`nginx/mapche.conf.template`](nginx/mapche.conf.template)، دریافت گواهی SSL (Certbot یا Cloudflare Origin CA) و فعال‌سازی Cloudflare Proxy روی حالت **Full (Strict)**.
+4. کپی [`nginx/security-headers.conf`](nginx/security-headers.conf) در `/etc/nginx/snippets/security-headers.conf`، اتصال سایت از قالب [`nginx/mapche.conf.template`](nginx/mapche.conf.template) و دریافت گواهی SSL با Certbot.
