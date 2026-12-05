@@ -246,6 +246,13 @@ export function AdminWorkbench({
   }, [creatingMode, placeMode, selectedLocId]);
 
   useEffect(() => {
+    const cat = categories.find((c) => c.id === Number(formCategoryId));
+    if (cat) {
+      setFormColor(cat.default_color);
+    }
+  }, [categories, formCategoryId]);
+
+  useEffect(() => {
     return () => {
       if (undoTimerRef.current) clearTimeout(undoTimerRef.current);
     };
@@ -779,11 +786,11 @@ export function AdminWorkbench({
                           onChange={(e) => {
                             const nextId = Number(e.target.value);
                             setFormCategoryId(nextId);
-                            if (creatingMode && !manualIconTouched) {
-                              const cat = categories.find((c) => c.id === nextId);
-                              if (cat) {
+                            const cat = categories.find((c) => c.id === nextId);
+                            if (cat) {
+                              setFormColor(cat.default_color);
+                              if (creatingMode && !manualIconTouched) {
                                 setFormIconKey(cat.default_icon_key);
-                                setFormColor(cat.default_color);
                               }
                             }
                           }}
@@ -856,12 +863,12 @@ export function AdminWorkbench({
                       iconKey={formIconKey}
                       color={formColor}
                       pdfCode={formPdfCode}
+                      colorLockedByCategory={true}
                       onChangeIcon={(k) => {
                         setManualIconTouched(true);
                         setFormIconKey(k);
                       }}
                       onChangeColor={(c) => {
-                        setManualIconTouched(true);
                         setFormColor(c);
                       }}
                     />
@@ -1065,69 +1072,72 @@ export function AdminWorkbench({
             placeMode={placeMode}
             onViewportChange={setViewport}
             onMapClickNorm={handleMapClickPlace}
-          >
-            {locations.map((loc) => {
-              const isDraggingThis = pendingMove?.locId === loc.id;
-              const x = isDraggingThis ? pendingMove.currX : loc.x_norm;
-              const y = isDraggingThis ? pendingMove.currY : loc.y_norm;
-              const isSelected = loc.id === selectedLocId;
+            screenOverlay={
+              <>
+                {locations.map((loc) => {
+                  const isDraggingThis = pendingMove?.locId === loc.id;
+                  const x = isDraggingThis ? pendingMove.currX : loc.x_norm;
+                  const y = isDraggingThis ? pendingMove.currY : loc.y_norm;
+                  const isSelected = loc.id === selectedLocId;
 
-              return (
-                <div
-                  key={loc.id}
-                  style={{
-                    left: `${x * 100}%`,
-                    top: `${y * 100}%`,
-                    zIndex: isSelected || isDraggingThis ? 30 : 10,
-                  }}
-                  className="map-blip-counter absolute"
-                >
-                  <button
-                    type="button"
-                    data-testid="admin-map-pin"
-                    data-slug={loc.slug}
-                    aria-label={loc.official_name}
-                    onPointerDown={(e) => handlePinPointerDown(e, loc)}
-                    onPointerMove={handlePinPointerMove}
-                    onPointerUp={(e) => handlePinPointerUp(e, loc)}
-                    className={`admin-pin-draggable relative flex h-10 w-10 cursor-move items-center justify-center rounded-full ${
-                      !loc.is_published ? 'opacity-65 ring-2 ring-[#FF9E44]' : ''
-                    }`}
+                  return (
+                    <div
+                      key={loc.id}
+                      data-norm-x={x}
+                      data-norm-y={y}
+                      style={{
+                        zIndex: isSelected || isDraggingThis ? 30 : 10,
+                      }}
+                      className="pointer-events-none absolute top-0 left-0"
+                    >
+                      <button
+                        type="button"
+                        data-testid="admin-map-pin"
+                        data-slug={loc.slug}
+                        aria-label={loc.official_name}
+                        onPointerDown={(e) => handlePinPointerDown(e, loc)}
+                        onPointerMove={handlePinPointerMove}
+                        onPointerUp={(e) => handlePinPointerUp(e, loc)}
+                        className={`admin-pin-draggable relative flex h-10 w-10 cursor-move items-center justify-center rounded-full ${
+                          placeMode ? 'pointer-events-none' : 'pointer-events-auto'
+                        } ${!loc.is_published ? 'opacity-65 ring-2 ring-[#FF9E44]' : ''}`}
+                      >
+                        {isSelected && <LockOnReticle />}
+                        <BlipIcon
+                          iconKey={loc.icon_key}
+                          color={loc.blip_color}
+                          pdfCode={loc.pdf_code}
+                          size={isSelected ? 34 : 28}
+                        />
+                      </button>
+                    </div>
+                  );
+                })}
+
+                {/* Temporary Pin Preview while creating new location */}
+                {creatingMode && (
+                  <div
+                    data-norm-x={formXNorm}
+                    data-norm-y={formYNorm}
+                    style={{
+                      zIndex: 35,
+                    }}
+                    className="pointer-events-none absolute top-0 left-0"
                   >
-                    {isSelected && <LockOnReticle />}
-                    <BlipIcon
-                      iconKey={loc.icon_key}
-                      color={loc.blip_color}
-                      pdfCode={loc.pdf_code}
-                      size={isSelected ? 34 : 28}
-                    />
-                  </button>
-                </div>
-              );
-            })}
-
-            {/* Temporary Pin Preview while creating new location */}
-            {creatingMode && (
-              <div
-                style={{
-                  left: `${formXNorm * 100}%`,
-                  top: `${formYNorm * 100}%`,
-                  zIndex: 35,
-                }}
-                className="map-blip-counter pointer-events-none absolute"
-              >
-                <div className="relative flex h-10 w-10 items-center justify-center">
-                  <LockOnReticle />
-                  <BlipIcon
-                    iconKey={formIconKey}
-                    color={formColor}
-                    pdfCode={formPdfCode || 'NEW'}
-                    size={34}
-                  />
-                </div>
-              </div>
-            )}
-          </MapViewport>
+                    <div className="relative flex h-10 w-10 items-center justify-center">
+                      <LockOnReticle />
+                      <BlipIcon
+                        iconKey={formIconKey}
+                        color={formColor}
+                        pdfCode={formPdfCode || 'NEW'}
+                        size={34}
+                      />
+                    </div>
+                  </div>
+                )}
+              </>
+            }
+          />
 
           {/* Place Mode Banner */}
           {placeMode && (

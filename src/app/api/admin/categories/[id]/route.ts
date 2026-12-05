@@ -66,18 +66,31 @@ export async function PATCH(
     }
   }
 
-  const [updated] = await db
-    .update(categories)
-    .set({
-      ...(d.slug !== undefined ? { slug: d.slug } : {}),
-      ...(d.name_fa !== undefined ? { nameFa: d.name_fa } : {}),
-      ...(d.default_icon_key !== undefined ? { defaultIconKey: d.default_icon_key } : {}),
-      ...(d.default_color !== undefined ? { defaultColor: d.default_color.toUpperCase() } : {}),
-      ...(d.sort_order !== undefined ? { sortOrder: d.sort_order } : {}),
-      updatedAt: new Date(),
-    })
-    .where(eq(categories.id, catId))
-    .returning();
+  const updated = await db.transaction(async (tx) => {
+    const [row] = await tx
+      .update(categories)
+      .set({
+        ...(d.slug !== undefined ? { slug: d.slug } : {}),
+        ...(d.name_fa !== undefined ? { nameFa: d.name_fa } : {}),
+        ...(d.default_icon_key !== undefined ? { defaultIconKey: d.default_icon_key } : {}),
+        ...(d.default_color !== undefined ? { defaultColor: d.default_color.toUpperCase() } : {}),
+        ...(d.sort_order !== undefined ? { sortOrder: d.sort_order } : {}),
+        updatedAt: new Date(),
+      })
+      .where(eq(categories.id, catId))
+      .returning();
+
+    // Enforce category color lock on all locations in this category
+    await tx
+      .update(locations)
+      .set({
+        blipColor: row.defaultColor.toUpperCase(),
+        updatedAt: new Date(),
+      })
+      .where(eq(locations.categoryId, catId));
+
+    return row;
+  });
 
   revalidateTag('map-data');
 

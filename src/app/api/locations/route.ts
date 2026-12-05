@@ -45,6 +45,7 @@ export async function GET(req: NextRequest) {
         priority: locations.priority,
         categoryNameFa: categories.nameFa,
         categorySlug: categories.slug,
+        categoryDefaultColor: categories.defaultColor,
       })
       .from(locations)
       .innerJoin(categories, eq(locations.categoryId, categories.id))
@@ -114,7 +115,7 @@ export async function GET(req: NextRequest) {
         x_norm: row.xNorm,
         y_norm: row.yNorm,
         icon_key: row.iconKey,
-        blip_color: row.blipColor,
+        blip_color: row.categoryDefaultColor ?? row.blipColor,
         min_zoom_tier: row.minZoomTier,
         priority: row.priority,
         aliases,
@@ -143,6 +144,7 @@ export async function GET(req: NextRequest) {
           priority: locations.priority,
           categoryNameFa: categories.nameFa,
           categorySlug: categories.slug,
+          categoryDefaultColor: categories.defaultColor,
         })
         .from(locations)
         .innerJoin(categories, eq(locations.categoryId, categories.id))
@@ -179,7 +181,7 @@ export async function GET(req: NextRequest) {
             x_norm: row.xNorm,
             y_norm: row.yNorm,
             icon_key: row.iconKey,
-            blip_color: row.blipColor,
+            blip_color: row.categoryDefaultColor ?? row.blipColor,
             min_zoom_tier: row.minZoomTier,
             priority: row.priority,
             aliases,

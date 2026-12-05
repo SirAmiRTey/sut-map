@@ -231,26 +231,54 @@ export function CategoryManager({ open, categories, onClose, onChanged }: Catego
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-[11px] text-[#94A0BE]">رنگ پیش‌فرض و ترتیب</label>
-              <div className="flex items-center gap-2">
-                <select
-                  value={color}
-                  onChange={(e) => setColor(e.target.value)}
-                  className="flex-1 rounded-lg border border-white/15 bg-[#111522] px-2.5 py-1.5 text-xs text-[#F4F6FB]"
-                >
-                  {LEONIDA_SWATCHES.map((hex) => (
-                    <option key={hex} value={hex}>
-                      {hex}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  type="number"
-                  value={sortOrder}
-                  onChange={(e) => setSortOrder(Number(e.target.value))}
-                  className="font-telemetry w-16 rounded-lg border border-white/15 bg-[#111522] px-2 py-1.5 text-xs text-[#F4F6FB]"
-                />
+              <label className="mb-1 block text-[11px] text-[#94A0BE]">ترتیب نمایش</label>
+              <input
+                type="number"
+                value={sortOrder}
+                onChange={(e) => setSortOrder(Number(e.target.value))}
+                className="font-telemetry w-full rounded-lg border border-white/15 bg-[#111522] px-2.5 py-1.5 text-xs text-[#F4F6FB]"
+              />
+            </div>
+            <div className="col-span-2 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-[11px] text-[#94A0BE]">رنگ پیش‌فرض دسته‌بندی</label>
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className="inline-block h-3 w-3 rounded-full border border-white/30"
+                    style={{ backgroundColor: color }}
+                  />
+                  <span dir="ltr" className="font-telemetry text-[11px] text-[#F4F6FB]">
+                    {color.toUpperCase()}
+                  </span>
+                </div>
               </div>
+              <div
+                className="flex flex-wrap items-center gap-2"
+                role="group"
+                aria-label="انتخاب رنگ دسته‌بندی"
+              >
+                {LEONIDA_SWATCHES.map((hex) => {
+                  const active = color.toUpperCase() === hex.toUpperCase();
+                  return (
+                    <button
+                      key={hex}
+                      type="button"
+                      aria-label={`رنگ دسته ${hex}`}
+                      aria-pressed={active}
+                      onClick={() => setColor(hex)}
+                      className={`h-7 w-7 rounded-full border-2 transition-transform ${
+                        active
+                          ? 'scale-110 border-white ring-2 ring-[#00E5FF]'
+                          : 'border-[#07090F] hover:scale-105'
+                      }`}
+                      style={{ backgroundColor: hex }}
+                    />
+                  );
+                })}
+              </div>
+              <p className="text-[11px] text-[#94A0BE]">
+                تغییر رنگ این دسته روی تمام مکان‌هایش اعمال می‌شود
+              </p>
             </div>
 
             <div className="col-span-2 flex items-center justify-end gap-2">

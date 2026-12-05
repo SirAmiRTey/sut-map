@@ -39,13 +39,20 @@ test.describe('Admin Workbench & Cross-Feature Flows (1440x900)', () => {
       await page.reload();
       await expect(page.getByText('میزکار مدیریت نقشه شریف')).toBeVisible();
 
-      // Create category via Category Manager
+      // Create category via Category Manager, then update its color circle and verify propagation
       await page.getByRole('button', { name: 'مدیریت دسته‌بندی‌ها' }).click();
       const catDialog = page.getByRole('dialog', { name: 'مدیریت دسته‌بندی‌ها' });
       await expect(catDialog).toBeVisible();
       await catDialog.getByPlaceholder('مثال: خدمات دیجیتال').fill(`دسته تست ${runId}`);
       await catDialog.getByPlaceholder('digital-services').fill(catSlug);
+      await catDialog.getByRole('button', { name: 'رنگ دسته #00E5FF' }).click();
       await catDialog.getByRole('button', { name: 'افزودن دسته‌بندی' }).click();
+      await expect(catDialog).toContainText(catSlug);
+
+      await catDialog.getByRole('button', { name: `ویرایش دسته تست ${runId}` }).click();
+      await catDialog.getByRole('button', { name: 'رنگ دسته #FF4D97' }).click();
+      await catDialog.getByRole('button', { name: 'ذخیره تغییرات' }).click();
+      await expect(catDialog.getByRole('button', { name: 'افزودن دسته‌بندی' })).toBeVisible();
       await expect(catDialog).toContainText(catSlug);
       await catDialog.getByRole('button', { name: 'بستن' }).click();
 
@@ -66,9 +73,9 @@ test.describe('Admin Workbench & Cross-Feature Flows (1440x900)', () => {
       const stageBox = (await page.getByTestId('map-stage').boundingBox())!;
       await page.mouse.click(stageBox.x + stageBox.width * 0.45, stageBox.y + stageBox.height * 0.48);
 
-      // Verify all 49 authentic GTA blip icons & zero SVG blur filters
+      // Verify all 50 authentic GTA blip icons & zero SVG blur filters
       const blipGrid = page.getByTestId('blip-picker-grid');
-      await expect(blipGrid.locator('button[data-blip-key]')).toHaveCount(49);
+      await expect(blipGrid.locator('button[data-blip-key]')).toHaveCount(50);
       const filterCount = await blipGrid.locator('svg filter').count();
       expect(filterCount).toBe(0);
 
@@ -77,8 +84,15 @@ test.describe('Admin Workbench & Cross-Feature Flows (1440x900)', () => {
       const slugInput = page.locator('#admin-location-form input[dir="ltr"]').first();
       await slugInput.fill(pinSlug);
       await page.getByPlaceholder('CMP').fill('E2E');
+      await page.locator('#admin-location-form select').first().selectOption({ label: `دسته تست ${runId}` });
       await page.getByRole('button', { name: 'اسناد و انتشارات' }).click();
-      await page.getByRole('button', { name: 'رنگ #FF4D97' }).click();
+
+      // Category Color Lock: BlipPicker displays inherited category color notice instead of per-pin swatches
+      const colorLockNotice = page.getByTestId('category-color-lock-notice');
+      await expect(colorLockNotice).toBeVisible();
+      await expect(colorLockNotice).toContainText('رنگ از دسته‌بندی به ارث می‌برد');
+      await expect(colorLockNotice).toContainText('#FF4D97');
+      await expect(page.getByRole('button', { name: 'رنگ #FF4D97' })).toHaveCount(0);
 
       // Staged alias
       await page.getByPlaceholder('مثال: سلف مرکزی، ساختمان جدید...').fill(aliasName);
@@ -86,6 +100,23 @@ test.describe('Admin Workbench & Cross-Feature Flows (1440x900)', () => {
 
       await page.getByRole('button', { name: 'ثبت مکان جدید' }).click();
       await expect(page.getByText('مکان جدید ثبت شد.')).toBeVisible();
+
+      // Update category color circle via Category Manager and verify propagation to the pin
+      await page.getByRole('button', { name: 'مدیریت دسته‌بندی‌ها' }).click();
+      await expect(catDialog).toBeVisible();
+      await catDialog.getByRole('button', { name: `ویرایش دسته تست ${runId}` }).click();
+      await catDialog.getByRole('button', { name: 'رنگ دسته #34E89E' }).click();
+      await catDialog.getByRole('button', { name: 'ذخیره تغییرات' }).click();
+      await expect(catDialog.getByRole('button', { name: 'افزودن دسته‌بندی' })).toBeVisible();
+      await catDialog.getByRole('button', { name: 'بستن' }).click();
+      await expect(colorLockNotice).toContainText('#34E89E');
+      const updatedMapRes = await page.request.get('/api/map-data');
+      expect(updatedMapRes.status()).toBe(200);
+      const updatedMapJson = (await updatedMapRes.json()) as {
+        locations: Array<{ slug: string; blip_color: string }>;
+      };
+      const propagatedPin = updatedMapJson.locations.find((l) => l.slug === pinSlug);
+      expect(propagatedPin?.blip_color.toUpperCase()).toBe('#34E89E');
 
       // Upload landscape + portrait photos
       const fileInput = page.locator('input[type="file"]');
@@ -103,11 +134,15 @@ test.describe('Admin Workbench & Cross-Feature Flows (1440x900)', () => {
       await page.getByRole('button', { name: 'بازگشت به میزکار مدیر' }).click();
       await expect(page).toHaveURL(/\/admin$/);
 
-      // Test 6px-guarded drag + Cancel + Save + 5s Undo + RTL centering check
+      // Test 6px-guarded drag + Cancel + Save + 5s Undo + RTL centering + crisp screen-overlay pin check
       await page.getByRole('button', { name: 'بازگشت به لیست' }).click();
-      const targetPin = page.locator(`[data-testid="admin-map-pin"][data-slug="${pinSlug}"]`);
+      const targetPin = page
+        .getByTestId('screen-pin-overlay')
+        .locator(`[data-testid="admin-map-pin"][data-slug="${pinSlug}"]`);
       await expect(targetPin).toBeVisible();
       const pb = (await targetPin.boundingBox())!;
+      expect(Math.round(pb.width)).toBe(40);
+      expect(Math.round(pb.height)).toBe(40);
 
       // Sub-6px jitter should NOT show save bar
       await page.mouse.move(pb.x + pb.width / 2, pb.y + pb.height / 2);

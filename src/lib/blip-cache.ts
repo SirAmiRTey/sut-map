@@ -38,6 +38,8 @@ export function getCachedBlipUrl(resolvedKey: string, color: string): string | n
   return compositeUrlCache.get(`${resolvedKey}:${color}`) ?? null;
 }
 
+const BLIP_ASSET_VERSION = '20261205b';
+
 export function loadCompositedBlipUrl(resolvedKey: string, color: string): Promise<string> {
   const cacheKey = `${resolvedKey}:${color}`;
   const cached = compositeUrlCache.get(cacheKey);
@@ -46,16 +48,19 @@ export function loadCompositedBlipUrl(resolvedKey: string, color: string): Promi
   const inFlight = compositePromiseCache.get(cacheKey);
   if (inFlight) return inFlight;
 
+  const outlineUrl = `/blips/outline/${resolvedKey}.png?v=${BLIP_ASSET_VERSION}`;
+  const fillUrl = `/blips/fill/${resolvedKey}.png?v=${BLIP_ASSET_VERSION}`;
+
   const promise = Promise.all([
-    loadImage(`/blips/outline/${resolvedKey}.png`),
-    loadImage(`/blips/fill/${resolvedKey}.png`),
+    loadImage(outlineUrl),
+    loadImage(fillUrl),
   ])
     .then(([outlineImg, fillImg]) => {
       const size = 64;
       // 1. Tint fill sprite on scratch canvas
       const scratch = getScratchCanvas(size);
       const sctx = scratch.getContext('2d');
-      if (!sctx) return `/blips/outline/${resolvedKey}.png`;
+      if (!sctx) return outlineUrl;
 
       sctx.globalCompositeOperation = 'source-over';
       sctx.clearRect(0, 0, size, size);
@@ -69,7 +74,7 @@ export function loadCompositedBlipUrl(resolvedKey: string, color: string): Promi
       out.width = size;
       out.height = size;
       const octx = out.getContext('2d');
-      if (!octx) return `/blips/outline/${resolvedKey}.png`;
+      if (!octx) return outlineUrl;
 
       octx.clearRect(0, 0, size, size);
       octx.drawImage(outlineImg, 0, 0, size, size);
@@ -79,7 +84,7 @@ export function loadCompositedBlipUrl(resolvedKey: string, color: string): Promi
       compositeUrlCache.set(cacheKey, dataUrl);
       return dataUrl;
     })
-    .catch(() => `/blips/outline/${resolvedKey}.png`)
+    .catch(() => outlineUrl)
     .finally(() => {
       compositePromiseCache.delete(cacheKey);
     });

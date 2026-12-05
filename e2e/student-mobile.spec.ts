@@ -10,6 +10,7 @@ test.describe('Student Mobile UX (375x812)', () => {
     const externalFontRequests: string[] = [];
     const loadedWoff2: string[] = [];
     const loadedTiles: string[] = [];
+    const loadedTiles4x: string[] = [];
 
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -26,6 +27,9 @@ test.describe('Student Mobile UX (375x812)', () => {
       if (url.includes('/map-assets/tiles/') && res.status() === 200) {
         loadedTiles.push(url);
       }
+      if (url.includes('/map-assets/tiles-4x/') && res.status() === 200) {
+        loadedTiles4x.push(url);
+      }
     });
 
     await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -33,7 +37,18 @@ test.describe('Student Mobile UX (375x812)', () => {
     await expect(splash).toBeVisible();
     await splash.getByRole('button', { name: /بزن بریم روی نقشه/ }).click();
     await expect(splash).toBeHidden({ timeout: 3000 });
-    await page.waitForLoadState('networkidle');
+
+    // Vice Radio: first gesture (splash click) triggers radio-now-playing-toast & radio-toggle flips aria-pressed
+    const radioToggle = page.getByTestId('radio-toggle');
+    await expect(radioToggle).toBeVisible();
+    await expect(page.getByTestId('radio-now-playing-toast')).toBeVisible();
+    await expect(radioToggle).toHaveAttribute('aria-pressed', 'true');
+    await radioToggle.click();
+    await expect(radioToggle).toHaveAttribute('aria-pressed', 'false');
+    await radioToggle.click();
+    await expect(radioToggle).toHaveAttribute('aria-pressed', 'true');
+
+    await page.waitForLoadState('load');
     await page.evaluate(() => document.fonts.ready);
 
     // RTL & overflow
@@ -106,12 +121,19 @@ test.describe('Student Mobile UX (375x812)', () => {
     });
     expect(backdropHits).toBe(0);
 
-    // Zoom in > 1.5x -> LOD tiles load while base image stays mounted
+    // Zoom in > 1.5x (2x tiles) then >= 2.5x (4x tiles) while base image stays mounted
     const zoomInBtn = page.getByRole('button', { name: /بزرگ‌نمایی/ });
     await zoomInBtn.click();
+    await page.waitForTimeout(300);
     await zoomInBtn.click();
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(350);
     expect(loadedTiles.length).toBeGreaterThan(0);
+
+    await zoomInBtn.click();
+    await page.waitForTimeout(500);
+    await expect(page.getByTestId('sector-telemetry-hud')).toHaveText(/\/\/\s+(?:[3-9]\.\d|2\.[5-9])x/);
+    expect(loadedTiles.some((u) => u.includes('v=20261205b'))).toBe(true);
+    expect(loadedTiles4x.some((u) => u.includes('v=20261205b'))).toBe(true);
     await expect(baseImg).toBeAttached();
 
     expect(errors).toEqual([]);

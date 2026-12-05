@@ -19,9 +19,12 @@ test.describe('API, Security, Upload Hardening & Seed Integrity', () => {
     const mapRes = await request.get('/api/map-data');
     expect(mapRes.status()).toBe(200);
     const mapData = (await mapRes.json()) as {
-      categories: Array<{ slug: string }>;
+      categories: Array<{ id: number; slug: string; default_color: string }>;
       locations: Array<{
         slug: string;
+        category_id: number;
+        icon_key: string;
+        blip_color: string;
         pdf_code: string | null;
         aliases: string[];
         is_published: boolean;
@@ -34,13 +37,25 @@ test.describe('API, Security, Upload Hardening & Seed Integrity', () => {
     expect(mapData.categories.some((c) => c.slug === 'interesting-places')).toBe(true);
     expect(mapData.categories.some((c) => c.slug === 'food-dining')).toBe(true);
     expect(mapData.categories.some((c) => c.slug === 'parking')).toBe(false);
+
+    const distinctColors = new Set(mapData.categories.map((c) => c.default_color.toUpperCase()));
+    expect(distinctColors.size).toBe(8);
+    const categoryById = new Map(mapData.categories.map((c) => [c.id, c]));
+
     expect(mapData.locations.length).toBeGreaterThanOrEqual(80);
     expect(mapData.locations.some((l) => l.slug === 'jakoz')).toBe(true);
     expect(mapData.locations.some((l) => l.slug === 'main-gate-landmark')).toBe(true);
     expect(mapData.locations.some((l) => l.slug === 'ibn-sina-plaza')).toBe(true);
 
+    const poolLoc = mapData.locations.find((l) => l.slug === 'pol');
+    expect(poolLoc).toBeDefined();
+    expect(poolLoc?.icon_key).toBe('pool_swim');
+
     for (const loc of mapData.locations) {
       expect(loc.is_published).toBe(true);
+      const cat = categoryById.get(loc.category_id);
+      expect(cat).toBeDefined();
+      expect(loc.blip_color.toUpperCase()).toBe(cat!.default_color.toUpperCase());
       expect(loc.x_norm).toBeGreaterThanOrEqual(0);
       expect(loc.x_norm).toBeLessThanOrEqual(1);
       expect(loc.y_norm).toBeGreaterThanOrEqual(0);

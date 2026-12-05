@@ -14,6 +14,7 @@ interface BlipPickerProps {
   iconKey: string;
   color: string;
   pdfCode?: string | null;
+  colorLockedByCategory?: boolean;
   onChangeIcon: (key: BlipIconKey) => void;
   onChangeColor: (hex: string) => void;
 }
@@ -22,6 +23,7 @@ export function BlipPicker({
   iconKey,
   color,
   pdfCode,
+  colorLockedByCategory = false,
   onChangeIcon,
   onChangeColor,
 }: BlipPickerProps) {
@@ -44,25 +46,45 @@ export function BlipPicker({
         </div>
       </div>
 
-      {/* 8 Leonida Swatches */}
-      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="انتخاب رنگ نشانگر">
-        {LEONIDA_SWATCHES.map((hex) => {
-          const active = color.toUpperCase() === hex.toUpperCase();
-          return (
-            <button
-              key={hex}
-              type="button"
-              aria-label={`رنگ ${hex}`}
-              aria-pressed={active}
-              onClick={() => onChangeColor(hex)}
-              className={`h-6 w-6 rounded-full border-2 transition-transform ${
-                active ? 'scale-110 border-white ring-2 ring-[#00E5FF]' : 'border-[#07090F]'
-              }`}
-              style={{ backgroundColor: hex }}
+      {/* Color Section: Inherited Category Lock or 8 Leonida Swatches */}
+      {colorLockedByCategory ? (
+        <div
+          data-testid="category-color-lock-notice"
+          className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#111522] px-2.5 py-1.5"
+        >
+          <div className="flex items-center gap-2">
+            <span
+              className="h-4 w-4 shrink-0 rounded-full border border-white/30"
+              style={{ backgroundColor: color }}
             />
-          );
-        })}
-      </div>
+            <span className="text-[11px] font-medium text-[#C4CEE3]">
+              رنگ از دسته‌بندی به ارث می‌برد
+            </span>
+          </div>
+          <span dir="ltr" className="font-telemetry text-[11px] text-[#94A0BE]">
+            {color.toUpperCase()}
+          </span>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="انتخاب رنگ نشانگر">
+          {LEONIDA_SWATCHES.map((hex) => {
+            const active = color.toUpperCase() === hex.toUpperCase();
+            return (
+              <button
+                key={hex}
+                type="button"
+                aria-label={`رنگ ${hex}`}
+                aria-pressed={active}
+                onClick={() => onChangeColor(hex)}
+                className={`h-6 w-6 rounded-full border-2 transition-transform ${
+                  active ? 'scale-110 border-white ring-2 ring-[#00E5FF]' : 'border-[#07090F]'
+                }`}
+                style={{ backgroundColor: hex }}
+              />
+            );
+          })}
+        </div>
+      )}
 
       {/* 6 Blip Category Tabs */}
       <div className="no-scrollbar flex items-center gap-1 overflow-x-auto pb-1" role="tablist">

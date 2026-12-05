@@ -26,6 +26,7 @@ export const BLIP_ICON_KEYS = [
   'park_palm',
   'gym_barbell',
   'sports_field',
+  'pool_swim',
   'golf_flag',
   'runner_track',
   'trophy_award',
@@ -261,7 +262,7 @@ export const BLIP_ICONS: readonly BlipIconDef[] = [
   },
   {
     key: 'park_palm',
-    labelFa: 'نخل استوایی و فضای سبز',
+    labelFa: 'پارک و فضای سبز',
     category: 'food_hangout',
     defaultColor: '#34E89E',
     gtaSpriteName: 'radar_cayo_series',
@@ -279,6 +280,13 @@ export const BLIP_ICONS: readonly BlipIconDef[] = [
     category: 'sports_events',
     defaultColor: '#34E89E',
     gtaSpriteName: 'radar_tennis',
+  },
+  {
+    key: 'pool_swim',
+    labelFa: 'استخر و شنا',
+    category: 'sports_events',
+    defaultColor: '#34E89E',
+    gtaSpriteName: 'radar_swimming_pool',
   },
   {
     key: 'golf_flag',

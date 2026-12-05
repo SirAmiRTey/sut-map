@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sut-map-assets-v2';
+const CACHE_NAME = 'sut-map-assets-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -7,8 +7,7 @@ self.addEventListener('install', (event) => {
       .open(CACHE_NAME)
       .then((cache) =>
         cache.addAll([
-          '/map-assets/base-1024.webp',
-          '/map-assets/outer-streets.webp',
+          '/map-assets/base-1024.webp?v=20261205b',
           '/icon.svg',
         ]),
       )
@@ -33,6 +32,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  if (request.headers.has('range') || url.pathname.startsWith('/audio/')) return;
 
   const isStaticAsset =
     url.pathname.startsWith('/map-assets/') ||

@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
-import { Maximize2, Minus, Plus, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
+import { Maximize2, Minus, Music2, Plus, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import type { PublicCategoryDTO, PublicLocationDTO, PublicPhotoDTO } from '@/lib/map-data';
 import {
   computeDeclutteredNodes,
@@ -10,6 +10,13 @@ import {
   type RenderedClusterNode,
 } from '@/lib/map-geometry';
 import { playGtaMenuClick, playGtaWaypointChime, triggerHaptic } from '@/lib/audio-sfx';
+import {
+  isRadioMuted,
+  isRadioPlaying,
+  subscribeRadio,
+  toggleRadio,
+  unlockAndStartRadio,
+} from '@/lib/bg-radio';
 import { BlipIcon, LockOnReticle, RadarPulse } from '@/components/blips/BlipIcon';
 import {
   MapViewport,
@@ -76,6 +83,64 @@ export function StudentMapShell({
   // Tier B Vibe controls: SFX strictly muted by default
   const [sfxEnabled, setSfxEnabled] = useState(false);
   const [retroMode, setRetroMode] = useState(false);
+  const [radioPlaying, setRadioPlaying] = useState(false);
+  const [showRadioToast, setShowRadioToast] = useState(false);
+  const radioToastShownRef = useRef(false);
+
+  // Unlock Vice Radio softly on first user gesture (unless previously muted)
+  useEffect(() => {
+    setRadioPlaying(isRadioPlaying());
+
+    let cleanedUp = false;
+    const handleFirstGesture = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.('[data-testid="radio-toggle"]')) {
+        return;
+      }
+      if (isRadioMuted() || isRadioPlaying()) {
+        cleanupListeners();
+        return;
+      }
+      unlockAndStartRadio();
+    };
+
+    const cleanupListeners = () => {
+      if (cleanedUp) return;
+      cleanedUp = true;
+      window.removeEventListener('pointerdown', handleFirstGesture, { capture: true });
+      window.removeEventListener('click', handleFirstGesture, { capture: true });
+      window.removeEventListener('keydown', handleFirstGesture, { capture: true });
+    };
+
+    const unsub = subscribeRadio(() => {
+      const playing = isRadioPlaying();
+      setRadioPlaying(playing);
+      if (playing && !radioToastShownRef.current) {
+        radioToastShownRef.current = true;
+        setShowRadioToast(true);
+      }
+      if (playing || isRadioMuted()) {
+        cleanupListeners();
+      }
+    });
+
+    if (!isRadioMuted() && !isRadioPlaying()) {
+      window.addEventListener('pointerdown', handleFirstGesture, { capture: true, passive: true });
+      window.addEventListener('click', handleFirstGesture, { capture: true, passive: true });
+      window.addEventListener('keydown', handleFirstGesture, { capture: true, passive: true });
+    }
+
+    return () => {
+      unsub();
+      cleanupListeners();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!showRadioToast) return;
+    const timer = window.setTimeout(() => setShowRadioToast(false), 3500);
+    return () => window.clearTimeout(timer);
+  }, [showRadioToast]);
 
   const selectedLocation = useMemo(
     () => locations.find((l) => l.slug === selectedSlug) ?? null,
@@ -508,6 +573,21 @@ export function StudentMapShell({
         <SectorTelemetryHud sector={liveSector} zoom={viewport.scale} />
       </div>
 
+      {/* Vice Radio Now-Playing Neon Mini Toast */}
+      {showRadioToast && (
+        <div
+          data-testid="radio-now-playing-toast"
+          aria-live="polite"
+          dir="ltr"
+          className="pointer-events-none fixed top-[112px] start-3 z-20 flex max-w-[225px] items-center gap-2 rounded-full border border-[#FF4D97]/65 bg-[#0D111D]/95 px-3 py-1.5 text-[11px] font-semibold text-[#F4F6FB] shadow-[0_0_18px_rgba(255,42,133,0.28)] sm:top-[108px] sm:max-w-xs md:top-auto md:bottom-4 md:end-16 md:start-auto"
+        >
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#38ECFF] shadow-[0_0_8px_#38ECFF]" aria-hidden="true" />
+          <span className="font-telemetry truncate tracking-wide text-[#FF85B8]">
+            ♫ Vice Radio · Love Is a Long Road
+          </span>
+        </div>
+      )}
+
       {/* Thumb-Zone Zoom + Vibe Controls */}
       <div
         className={`fixed end-3 z-20 flex flex-col items-center gap-2 transition-all duration-200 ${
@@ -553,7 +633,7 @@ export function StudentMapShell({
           </div>
         </div>
 
-        {/* Vibe Controls: Retro Mode & SFX Audio Toggle */}
+        {/* Vibe Controls: Retro Mode, Vice Radio & SFX Audio Toggle */}
         <div className="hud-chamfer-box flex flex-col gap-1 p-1">
           <div className="hud-chamfer-bg hud-chamfer-bg-magenta" />
           <div className="relative z-10 flex flex-col gap-1">
@@ -571,6 +651,30 @@ export function StudentMapShell({
               title="حالت رترو"
             >
               <Sparkles className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              data-testid="radio-toggle"
+              aria-label={radioPlaying ? 'قطع موسیقی پس‌زمینه' : 'پخش موسیقی پس‌زمینه'}
+              aria-pressed={radioPlaying}
+              onClick={() => {
+                playGtaMenuClick(sfxEnabled);
+                toggleRadio();
+              }}
+              className={`hud-focus relative flex min-h-10 min-w-10 h-10 w-10 items-center justify-center rounded transition-colors ${
+                radioPlaying
+                  ? 'bg-[#FF4D97] text-[#07090F] shadow-[0_0_12px_rgba(255,77,151,0.55)]'
+                  : 'text-[#FF85B8] hover:bg-white/10'
+              }`}
+              title={radioPlaying ? 'قطع موسیقی پس‌زمینه' : 'پخش موسیقی پس‌زمینه'}
+            >
+              {radioPlaying && (
+                <span
+                  className="pointer-events-none absolute inset-0 rounded border border-[#38ECFF]/80 opacity-45 animate-ping motion-reduce:animate-none"
+                  aria-hidden="true"
+                />
+              )}
+              <Music2 className="relative z-10 h-4 w-4" />
             </button>
             <button
               type="button"

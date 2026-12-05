@@ -15,8 +15,10 @@ import {
   type ReactZoomPanPinchRef,
 } from 'react-zoom-pan-pinch';
 import { H_CANON, W_CANON } from '@/lib/map-geometry';
+import mapMeta from '../../../public/map-assets/map-meta.json';
 import { OuterStreetsOverlay } from './OuterStreetsOverlay';
-import { TileLayer } from './TileLayer';
+import { TilePyramidCanvas, type TilePyramidCanvasHandle } from './TileLayer';
+import { VectorStreetsCanvas, type VectorStreetsCanvasHandle } from './VectorStreetsCanvas';
 
 export interface MapViewportHandle {
   flyToNorm: (
@@ -55,11 +57,13 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const screenOverlayRef = useRef<HTMLDivElement | null>(null);
+  const tileCanvasRef = useRef<TilePyramidCanvasHandle | null>(null);
+  const vectorStreetsRef = useRef<VectorStreetsCanvasHandle | null>(null);
   const transformRef = useRef<ReactZoomPanPinchRef | null>(null);
 
   const [containerSize, setContainerSize] = useState<{ w: number; h: number }>({ w: 375, h: 812 });
   const [lodActive, setLodActive] = useState(false);
-  const [viewportRectNorm, setViewportRectNorm] = useState<ViewportSnapshot['viewportRectNorm']>(null);
+  const lodActiveRef = useRef(false);
 
   const flyRafRef = useRef<number | null>(null);
   const hasInitializedRef = useRef(false);
@@ -140,6 +144,8 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
 
   const syncOverlayPins = useCallback(
     (scale: number, posX: number, posY: number) => {
+      tileCanvasRef.current?.syncTransform(posX, posY, scale);
+      vectorStreetsRef.current?.syncTransform(posX, posY, scale);
       const overlay = screenOverlayRef.current;
       if (!overlay) return;
       const sw = stageDisplayW * scale;
@@ -167,17 +173,21 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
     (scale: number, posX: number, posY: number, immediate = false) => {
       syncOverlayPins(scale, posX, posY);
 
-      const apply = () => {
-        const snap = computeSnapshot(scale, posX, posY);
-        setLodActive(scale > 1.35);
-        setViewportRectNorm(snap.viewportRectNorm);
-        onViewportChange?.(snap);
+      const syncLod = (sc: number) => {
+        const nextLod = sc >= 1.25;
+        if (lodActiveRef.current !== nextLod) {
+          lodActiveRef.current = nextLod;
+          setLodActive(nextLod);
+        }
       };
 
-      const nextLod = scale > 1.35;
-      if (nextLod) {
-        setLodActive((prev) => (prev ? prev : true));
-      }
+      syncLod(scale);
+
+      const apply = () => {
+        const snap = computeSnapshot(scale, posX, posY);
+        syncLod(scale);
+        onViewportChange?.(snap);
+      };
 
       if (immediate) {
         if (throttleTimerRef.current) {
@@ -188,7 +198,7 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
         return;
       }
 
-      // Defer React clustering/tile updates until gesture settles (trailing 130ms fallback)
+      // Defer React clustering updates until gesture settles (trailing 130ms fallback)
       if (throttleTimerRef.current) {
         clearTimeout(throttleTimerRef.current);
       }
@@ -196,8 +206,7 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
         throttleTimerRef.current = null;
         const latest = currentStateRef.current;
         const snap = computeSnapshot(latest.scale, latest.positionX, latest.positionY);
-        setLodActive(latest.scale > 1.35);
-        setViewportRectNorm(snap.viewportRectNorm);
+        syncLod(latest.scale);
         onViewportChange?.(snap);
       }, 130);
     },
@@ -241,7 +250,7 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
 
       const cw = containerSize.w;
       const ch = containerSize.h;
-      const clampedScale = Math.max(0.85, Math.min(5.5, targetScale));
+      const clampedScale = Math.max(0.85, Math.min(7.5, targetScale));
       const frameY = opts?.frameAtYRatio ?? 0.5;
       const frameOffsetX = opts?.frameOffsetX ?? 0;
 
@@ -443,12 +452,21 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
         if (!screenOverlayRef.current?.contains(e.target as Node)) cancelFlyTo();
       }}
     >
-      <div className="relative z-0 h-full w-full">
+      {/* Layer z-1: Viewport-sized HiDPI progressive multi-LOD tile canvas (2x -> 4x) */}
+      <TilePyramidCanvas
+        ref={tileCanvasRef}
+        viewportW={containerSize.w}
+        viewportH={containerSize.h}
+        baseFitScale={baseFitScale}
+      />
+
+      {/* Layer z-2: Interactive pan/zoom stage with base overview, vector streets & admin pins */}
+      <div className="relative z-[2] h-full w-full">
         <TransformWrapper
         ref={transformRef}
         initialScale={1}
         minScale={0.95}
-        maxScale={5.5}
+        maxScale={7.5}
         centerOnInit
         centerZoomedOut
         limitToBounds
@@ -484,7 +502,7 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
             ref={stageRef}
             data-testid="map-stage"
             onClick={handleStageClick}
-            className="relative overflow-hidden bg-[#0E131F] ring-1 ring-[#38ECFF]/25 shadow-[0_0_70px_rgba(0,229,255,0.14)]"
+            className="relative overflow-hidden bg-transparent ring-1 ring-[#38ECFF]/25 shadow-[0_0_70px_rgba(0,229,255,0.14)]"
             style={
               {
                 width: `${stageDisplayW}px`,
@@ -495,30 +513,20 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
               } as React.CSSProperties
             }
           >
-            {/* Layer z-0: Permanently mounted base raster */}
+            {/* Layer z-0: Permanently mounted base raster (faded out when LOD canvas is active) */}
             <img
               data-testid="map-base-image"
-              src="/map-assets/base-1024.webp"
+              src={mapMeta.baseImage?.src ?? '/map-assets/base-1024.webp'}
               alt="نقشه پایه دانشگاه صنعتی شریف"
               width={1024}
               height={1620}
               draggable={false}
-              className="pointer-events-none absolute inset-0 z-0 h-full w-full object-fill select-none"
+              className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-fill select-none ${
+                lodActive ? 'opacity-0' : 'opacity-100'
+              }`}
             />
 
-            {/* Layer z-1: 512x512 2x supersampled WebP LOD tiles (scaled smoothly to canonical box) */}
-            <div
-              className="pointer-events-none absolute top-0 left-0 z-[1] origin-top-left"
-              style={{
-                width: `${W_CANON}px`,
-                height: `${H_CANON}px`,
-                transform: `scale(${baseFitScale})`,
-              }}
-            >
-              <TileLayer active={lodActive} viewportRectNorm={viewportRectNorm} />
-            </div>
-
-            {/* Layer z-2: Crisp vector outer city streets, Persian street labels & neon compass */}
+            {/* Layer z-2: Accessible vector street labels for E2E/screen-reader parity */}
             <div className="pointer-events-none absolute inset-0 z-[2]">
               <OuterStreetsOverlay />
             </div>
@@ -529,6 +537,14 @@ export const MapViewport = forwardRef<MapViewportHandle, MapViewportProps>(funct
         </TransformComponent>
         </TransformWrapper>
       </div>
+
+      {/* Layer z-3: Crisp DPR-aware Canvas2D outer streets, Persian labels & North compass */}
+      <VectorStreetsCanvas
+        ref={vectorStreetsRef}
+        viewportW={containerSize.w}
+        viewportH={containerSize.h}
+        baseFitScale={baseFitScale}
+      />
 
       {screenOverlay !== undefined && (
         <div

@@ -63,6 +63,7 @@ export async function POST(
       .update(locations)
       .set({
         categoryId: targetCategoryId,
+        blipColor: target.defaultColor.toUpperCase(),
         updatedByAdminId: admin.id,
         updatedAt: new Date(),
       })

@@ -67,6 +67,7 @@ VALID_ICON_KEYS = {
     "park_palm",
     "gym_barbell",
     "sports_field",
+    "pool_swim",
     "golf_flag",
     "runner_track",
     "trophy_award",
@@ -672,20 +673,21 @@ def build_outer_streets_svg(page: pymupdf.Page, config: dict, out_path: Path) ->
     out_path.write_text(svg_content, encoding="utf-8")
 
 
-def apply_love_garden_patch_2x(upscaled_2x: Image.Image, config: dict) -> Image.Image:
-    """Replace the demolished western bay of the workshop block (east of CMP) with Love Garden park at 2x."""
-    arr = np.array(upscaled_2x, dtype=np.uint8)
+def apply_love_garden_patch(upscaled_img: Image.Image, config: dict, scale_mult: int = 1) -> Image.Image:
+    """Replace the demolished western bay of the workshop block (east of CMP) with Love Garden park at 2x (scale_mult=1) or 4x (scale_mult=2)."""
+    arr = np.array(upscaled_img, dtype=np.uint8)
     plaza_rgb = tuple(int(v) for v in config["rbf_restyle"]["ground_plaza_rgb"])
     rim_rgb = tuple(int(v) for v in config["rbf_restyle"]["building_outline_rgb"])
+    s = int(scale_mult)
 
-    # Outer demolished western bay polygon in 2x (3628x5742) coordinates
-    clear_poly = np.array([[2073, 3634], [2261, 3674], [2188, 4090], [2002, 4058]], dtype=np.int32)
+    # Outer demolished western bay polygon in 2x (3628x5742) coordinates, scaled by s
+    clear_poly = np.array([[2073, 3634], [2261, 3674], [2188, 4090], [2002, 4058]], dtype=np.int32) * s
     cv2.fillPoly(arr, [clear_poly], plaza_rgb, lineType=cv2.LINE_AA)
 
     # Park lawn & garden frame inset neatly from surrounding sidewalks/roads
-    lawn_poly = np.array([[2088, 3654], [2242, 3682], [2174, 4078], [2020, 4050]], dtype=np.int32)
+    lawn_poly = np.array([[2088, 3654], [2242, 3682], [2174, 4078], [2020, 4050]], dtype=np.int32) * s
     cv2.fillPoly(arr, [lawn_poly], (16, 36, 40), lineType=cv2.LINE_AA)
-    cv2.polylines(arr, [lawn_poly], isClosed=True, color=(26, 62, 58), thickness=3, lineType=cv2.LINE_AA)
+    cv2.polylines(arr, [lawn_poly], isClosed=True, color=(26, 62, 58), thickness=3 * s, lineType=cv2.LINE_AA)
 
     # Curved walkway looping from north-west corner around the pond to south-west exit
     walkway_pts = np.array(
@@ -697,8 +699,8 @@ def apply_love_garden_patch_2x(upscaled_2x: Image.Image, config: dict) -> Image.
             [2072, 4035],
         ],
         dtype=np.int32,
-    )
-    cv2.polylines(arr, [walkway_pts], isClosed=False, color=(38, 48, 76), thickness=22, lineType=cv2.LINE_AA)
+    ) * s
+    cv2.polylines(arr, [walkway_pts], isClosed=False, color=(38, 48, 76), thickness=22 * s, lineType=cv2.LINE_AA)
 
     east_path_pts = np.array(
         [
@@ -710,15 +712,15 @@ def apply_love_garden_patch_2x(upscaled_2x: Image.Image, config: dict) -> Image.
             [2138, 4054],
         ],
         dtype=np.int32,
-    )
-    cv2.polylines(arr, [east_path_pts], isClosed=False, color=(36, 46, 72), thickness=16, lineType=cv2.LINE_AA)
+    ) * s
+    cv2.polylines(arr, [east_path_pts], isClosed=False, color=(36, 46, 72), thickness=16 * s, lineType=cv2.LINE_AA)
 
     # Signature figure-8 / curved pond ("Computer Loop" / Love Garden)
-    cv2.ellipse(arr, (2174, 3792), (24, 36), -10, 0, 360, (52, 108, 146), -1, lineType=cv2.LINE_AA)
-    cv2.ellipse(arr, (2174, 3792), (21, 33), -10, 0, 360, (23, 75, 110), -1, lineType=cv2.LINE_AA)
-    cv2.ellipse(arr, (2164, 3846), (26, 34), 12, 0, 360, (52, 108, 146), -1, lineType=cv2.LINE_AA)
-    cv2.ellipse(arr, (2164, 3846), (23, 31), 12, 0, 360, (23, 75, 110), -1, lineType=cv2.LINE_AA)
-    cv2.ellipse(arr, (2169, 3819), (16, 22), 0, 0, 360, (23, 75, 110), -1, lineType=cv2.LINE_AA)
+    cv2.ellipse(arr, (2174 * s, 3792 * s), (24 * s, 36 * s), -10, 0, 360, (52, 108, 146), -1, lineType=cv2.LINE_AA)
+    cv2.ellipse(arr, (2174 * s, 3792 * s), (21 * s, 33 * s), -10, 0, 360, (23, 75, 110), -1, lineType=cv2.LINE_AA)
+    cv2.ellipse(arr, (2164 * s, 3846 * s), (26 * s, 34 * s), 12, 0, 360, (52, 108, 146), -1, lineType=cv2.LINE_AA)
+    cv2.ellipse(arr, (2164 * s, 3846 * s), (23 * s, 31 * s), 12, 0, 360, (23, 75, 110), -1, lineType=cv2.LINE_AA)
+    cv2.ellipse(arr, (2169 * s, 3819 * s), (16 * s, 22 * s), 0, 0, 360, (23, 75, 110), -1, lineType=cv2.LINE_AA)
 
     # Tree canopy circles matching existing Leonida campus parks
     trees = [
@@ -737,43 +739,156 @@ def apply_love_garden_patch_2x(upscaled_2x: Image.Image, config: dict) -> Image.
         (2176, 3952, 14),
     ]
     for tx, ty, tr in trees:
-        cv2.circle(arr, (tx, ty), tr, (30, 72, 65), -1, lineType=cv2.LINE_AA)
-        cv2.circle(arr, (tx, ty), max(4, tr - 3), (22, 59, 54), -1, lineType=cv2.LINE_AA)
+        cv2.circle(arr, (tx * s, ty * s), tr * s, (30, 72, 65), -1, lineType=cv2.LINE_AA)
+        cv2.circle(arr, (tx * s, ty * s), max(4 * s, (tr - 3) * s), (22, 59, 54), -1, lineType=cv2.LINE_AA)
 
     # Crisp new western wall for surviving workshop building
-    cv2.line(arr, (2261, 3674), (2190, 4090), rim_rgb, thickness=3, lineType=cv2.LINE_AA)
+    cv2.line(arr, (2261 * s, 3674 * s), (2190 * s, 4090 * s), rim_rgb, thickness=3 * s, lineType=cv2.LINE_AA)
     return Image.fromarray(arr, mode="RGB")
 
 
-def generate_tiles_and_meta(restyled: np.ndarray, config: dict, out_dir: Path, qa_dir: Path | None) -> None:
-    """Upscale 2x Lanczos (3628x5742), apply Love Garden patch, export base-1024.webp, pad bottom-right to 4096x6144, slice 96 tiles, write map-meta.json."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    tiles_dir = out_dir / "tiles"
+def apply_love_garden_patch_2x(upscaled_2x: Image.Image, config: dict) -> Image.Image:
+    """Backward-compatible 2x wrapper for apply_love_garden_patch."""
+    return apply_love_garden_patch(upscaled_2x, config, scale_mult=1)
+
+
+def _build_rbf_lut_256(rbf_cfg: dict) -> np.ndarray:
+    """Precompute an exact 256x256x256 uint8 RGB lookup table for the 13-anchor Gaussian RBF."""
+    sigma = float(rbf_cfg["sigma"])
+    two_sig2 = np.float32(2.0 * sigma * sigma)
+    anchors_src = np.array([a["src"] for a in rbf_cfg["anchors"]], dtype=np.float32)
+    anchors_dst = np.array([a["dst"] for a in rbf_cfg["anchors"]], dtype=np.float32)
+
+    vals = np.arange(256, dtype=np.uint8)
+    r_grid, g_grid, b_grid = np.meshgrid(vals, vals, vals, indexing="ij")
+    all_pts = np.stack([r_grid, g_grid, b_grid], axis=-1).reshape(-1, 3)
+
+    lut_flat = np.empty_like(all_pts)
+    batch = 1048576
+    for i in range(0, len(all_pts), batch):
+        pts = all_pts[i : i + batch].astype(np.float32)
+        diff = pts[:, None, :] - anchors_src[None, :, :]
+        d2 = np.sum(diff * diff, axis=2)
+        weights = np.exp(-d2 / two_sig2)
+        w_sum = weights.sum(axis=1, keepdims=True)
+        low_mask = w_sum[:, 0] < 1e-8
+        if np.any(low_mask):
+            nearest_idx = np.argmin(d2[low_mask], axis=1)
+            weights[low_mask] = 0.0
+            weights[low_mask, nearest_idx] = 1.0
+            w_sum[low_mask, 0] = 1.0
+        norm_w = weights / w_sum
+        lut_flat[i : i + batch] = np.clip(np.round(norm_w @ anchors_dst), 0, 255).astype(np.uint8)
+
+    return lut_flat.reshape(256, 256, 256, 3)
+
+
+def build_crisp_4x_restyled(cleaned: np.ndarray, config: dict) -> Image.Image:
+    """Upscale cleaned 1x raster to 4x with edge-preserving sharpening, smooth diagonal building rims, and Love Garden 4x patch."""
+    rbf_cfg = config["rbf_restyle"]
+    w_4x = config["canonical"]["width"] * 4
+    h_4x = config["canonical"]["height"] * 4
+
+    # 1. Bicubic 4x + bilateral edge-preserving denoise + clamped multi-scale unsharp mask (zero ringing halos)
+    up_4x = cv2.resize(cleaned, (w_4x, h_4x), interpolation=cv2.INTER_CUBIC)
+    bil_4x = cv2.bilateralFilter(up_4x, d=7, sigmaColor=24, sigmaSpace=5.0)
+    del up_4x
+
+    cleaned_4x = np.empty_like(bil_4x)
+    k7 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+    pad = 12
+    for y0 in range(0, h_4x, 1024):
+        y1 = min(h_4x, y0 + 1024)
+        sy0 = max(0, y0 - pad)
+        sy1 = min(h_4x, y1 + pad)
+        f = bil_4x[sy0:sy1].astype(np.float32)
+        g1 = cv2.GaussianBlur(f, (0, 0), 1.4)
+        g2 = cv2.GaussianBlur(f, (0, 0), 3.2)
+        sharp = f + 1.4 * (f - g1) + 0.7 * (f - g2)
+        lo = cv2.erode(f, k7)
+        hi = cv2.dilate(f, k7)
+        clamped = np.clip(np.round(np.clip(sharp, lo, hi)), 0, 255).astype(np.uint8)
+        top_off = y0 - sy0
+        cleaned_4x[y0:y1] = clamped[top_off : top_off + (y1 - y0)]
+    del bil_4x
+
+    # 2. Plaza / off-campus separation at 4x
+    near_white = (
+        (cleaned_4x[:, :, 0] > 230) & (cleaned_4x[:, :, 1] > 230) & (cleaned_4x[:, :, 2] > 230)
+    ).astype(np.uint8)
+    ff_mask = np.zeros((h_4x + 2, w_4x + 2), dtype=np.uint8)
+    ff_img = (near_white * 255).copy()
+    for sx, sy in [(400, 400), (6800, 400), (400, 11000), (6800, 11000)]:
+        if ff_img[sy, sx] == 255:
+            cv2.floodFill(ff_img, ff_mask, (sx, sy), 128)
+    plaza_white = near_white.astype(bool) & (ff_img != 128)
+    del near_white, ff_mask, ff_img
+
+    # 3. Smooth anti-aliased 4x building mask & crisp #566794 rim (eliminates 1x diagonal stair-steps)
+    bldg_refs = np.array(rbf_cfg["building_source_anchors"], dtype=np.float32)
+    bldg_raw = np.zeros((h_4x, w_4x), dtype=np.float32)
+    not_dark = np.zeros((h_4x, w_4x), dtype=bool)
+    dark_ref = np.array([32, 28, 29], dtype=np.float32)
+    for y0 in range(0, h_4x, 512):
+        y1 = min(h_4x, y0 + 512)
+        cf = cleaned_4x[y0:y1].astype(np.float32)
+        d_b = np.linalg.norm(cf[:, :, None, :] - bldg_refs[None, None, :, :], axis=3).min(axis=2)
+        bldg_raw[y0:y1] = (d_b < 28.0).astype(np.float32)
+        not_dark[y0:y1] = np.linalg.norm(cf - dark_ref, axis=2) >= 65.0
+
+    bldg_smooth = (cv2.GaussianBlur(bldg_raw, (0, 0), 2.4) >= 0.5).astype(np.uint8)
+    del bldg_raw
+    num_bm, lab_bm, st_bm, _ = cv2.connectedComponentsWithStats(bldg_smooth)
+    keep_bm = np.zeros(num_bm, dtype=np.uint8)
+    for i in range(1, num_bm):
+        if st_bm[i, 4] >= 40 * 16:
+            keep_bm[i] = 1
+    bldg_mask = keep_bm[lab_bm]
+    del bldg_smooth, lab_bm
+
+    bldg_dil = cv2.dilate(bldg_mask, k7)
+    enhance_rim = (bldg_dil > 0) & (bldg_mask == 0) & not_dark
+    del bldg_mask, bldg_dil, not_dark
+    rim_alpha = cv2.GaussianBlur(enhance_rim.astype(np.float32), (0, 0), 0.9)
+    del enhance_rim
+
+    # 4. Exact 256^3 RBF mapping + plaza elevation + anti-aliased rim blend
+    lut = _build_rbf_lut_256(rbf_cfg)
+    restyled_4x = np.empty_like(cleaned_4x)
+    plaza_col = np.array(rbf_cfg["ground_plaza_rgb"], dtype=np.uint8)
+    rim_col = np.array(rbf_cfg["building_outline_rgb"], dtype=np.float32)
+
+    for y0 in range(0, h_4x, 1024):
+        y1 = min(h_4x, y0 + 1024)
+        c_strip = cleaned_4x[y0:y1]
+        mapped = lut[c_strip[:, :, 0], c_strip[:, :, 1], c_strip[:, :, 2]]
+        mapped[plaza_white[y0:y1]] = plaza_col
+        ra = rim_alpha[y0:y1, :, None]
+        if np.any(ra > 0.002):
+            blended = mapped.astype(np.float32) * (1.0 - ra) + rim_col[None, None, :] * ra
+            mapped = np.clip(np.round(blended), 0, 255).astype(np.uint8)
+        restyled_4x[y0:y1] = mapped
+
+    del cleaned_4x, plaza_white, rim_alpha, lut
+    return apply_love_garden_patch(Image.fromarray(restyled_4x, mode="RGB"), config, scale_mult=2)
+
+
+def _slice_padded_webp_tiles(
+    upscaled_img: Image.Image,
+    padded_w: int,
+    padded_h: int,
+    tile_size: int,
+    overlap: int,
+    ground_rgb: tuple[int, ...],
+    tiles_dir: Path,
+    src_prefix: str,
+    quality: int,
+    version_query: str = "",
+) -> tuple[list[dict], int, int]:
+    """Pad image bottom-right with off-campus ground color and slice into WebP tiles with overlap."""
     tiles_dir.mkdir(parents=True, exist_ok=True)
-
-    w_canon = config["canonical"]["width"]
-    h_canon = config["canonical"]["height"]
-    w_2x = w_canon * 2
-    h_2x = h_canon * 2
-    padded_w = 4096
-    padded_h = 6144
-    tile_size = 512
-    overlap = 1
-
-    pil_1x = Image.fromarray(restyled, mode="RGB")
-    upscaled_2x = apply_love_garden_patch_2x(pil_1x.resize((w_2x, h_2x), Image.Resampling.LANCZOS), config)
-    base_1024 = upscaled_2x.resize((1024, 1620), Image.Resampling.LANCZOS)
-    base_1024.save(out_dir / "base-1024.webp", format="WEBP", quality=90, method=4)
-
-    if qa_dir is not None:
-        qa_dir.mkdir(parents=True, exist_ok=True)
-        for fname, (x0, y0, x1, y1) in config["qa_crops_1x"].items():
-            crop = upscaled_2x.crop((x0 * 2, y0 * 2, x1 * 2, y1 * 2))
-            crop.save(qa_dir / fname, format="PNG")
-
-    ground_rgb = tuple(config["rbf_restyle"]["ground_offcampus_rgb"])
     padded = Image.new("RGB", (padded_w, padded_h), ground_rgb)
-    padded.paste(upscaled_2x, (0, 0))
+    padded.paste(upscaled_img, (0, 0))
 
     cols = padded_w // tile_size
     rows = padded_h // tile_size
@@ -786,7 +901,7 @@ def generate_tiles_and_meta(restyled: np.ndarray, config: dict, out_dir: Path, q
             w_tile = min(tile_size + overlap, padded_w - x)
             tile = padded.crop((x, y, x + w_tile, y + h_tile))
             tile_name = f"r{r:02d}_c{c:02d}.webp"
-            tile.save(tiles_dir / tile_name, format="WEBP", quality=90, method=4)
+            tile.save(tiles_dir / tile_name, format="WEBP", quality=quality, method=4)
             tiles_meta.append({
                 "row": r,
                 "col": c,
@@ -796,8 +911,77 @@ def generate_tiles_and_meta(restyled: np.ndarray, config: dict, out_dir: Path, q
                 "h": h_tile,
                 "logicalW": tile_size,
                 "logicalH": tile_size,
-                "src": f"/map-assets/tiles/{tile_name}",
+                "src": f"{src_prefix}/{tile_name}{version_query}",
             })
+    return tiles_meta, cols, rows
+
+
+def generate_tiles_and_meta(
+    cleaned: np.ndarray,
+    restyled: np.ndarray,
+    config: dict,
+    out_dir: Path,
+    qa_dir: Path | None,
+) -> None:
+    """Generate 2x + crisp 4x tile pyramids, base-1024.webp, and map-meta.json."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    w_canon = config["canonical"]["width"]
+    h_canon = config["canonical"]["height"]
+    w_2x = w_canon * 2
+    h_2x = h_canon * 2
+    padded_w = 4096
+    padded_h = 6144
+    w_4x = w_canon * 4
+    h_4x = h_canon * 4
+    padded_4x_w = 8192
+    padded_4x_h = 12288
+    tile_size = 512
+    overlap = 1
+
+    pil_1x = Image.fromarray(restyled, mode="RGB")
+    upscaled_2x = apply_love_garden_patch(pil_1x.resize((w_2x, h_2x), Image.Resampling.LANCZOS), config, scale_mult=1)
+    base_1024 = upscaled_2x.resize((1024, 1620), Image.Resampling.LANCZOS)
+    base_1024.save(out_dir / "base-1024.webp", format="WEBP", quality=90, method=4)
+
+    upscaled_4x = build_crisp_4x_restyled(cleaned, config)
+
+    if qa_dir is not None:
+        qa_dir.mkdir(parents=True, exist_ok=True)
+        for fname, (x0, y0, x1, y1) in config["qa_crops_1x"].items():
+            crop = upscaled_2x.crop((x0 * 2, y0 * 2, x1 * 2, y1 * 2))
+            crop.save(qa_dir / fname, format="PNG")
+        love_4x_crop = upscaled_4x.crop((1950 * 2, 3600 * 2, 2320 * 2, 4120 * 2))
+        love_4x_crop.save(qa_dir / "qa_love_garden_4x.png", format="PNG")
+
+    asset_version = "20261205b"
+    version_query = f"?v={asset_version}"
+
+    ground_rgb = tuple(config["rbf_restyle"]["ground_offcampus_rgb"])
+    tiles_meta, cols, rows = _slice_padded_webp_tiles(
+        upscaled_2x,
+        padded_w,
+        padded_h,
+        tile_size,
+        overlap,
+        ground_rgb,
+        out_dir / "tiles",
+        "/map-assets/tiles",
+        quality=90,
+        version_query=version_query,
+    )
+    tiles4x_meta, _, _ = _slice_padded_webp_tiles(
+        upscaled_4x,
+        padded_4x_w,
+        padded_4x_h,
+        tile_size,
+        overlap,
+        ground_rgb,
+        out_dir / "tiles-4x",
+        "/map-assets/tiles-4x",
+        quality=84,
+        version_query=version_query,
+    )
 
     sector_grid = {
         "cols": [
@@ -830,12 +1014,16 @@ def generate_tiles_and_meta(restyled: np.ndarray, config: dict, out_dir: Path, q
         "upscaledHeight": h_2x,
         "paddedWidth": padded_w,
         "paddedHeight": padded_h,
+        "upscaled4xWidth": w_4x,
+        "upscaled4xHeight": h_4x,
+        "padded4xWidth": padded_4x_w,
+        "padded4xHeight": padded_4x_h,
         "tileSize": tile_size,
         "tileOverlap": overlap,
         "cols": cols,
         "rows": rows,
         "baseImage": {
-            "src": "/map-assets/base-1024.webp",
+            "src": f"/map-assets/base-1024.webp{version_query}",
             "width": 1024,
             "height": 1620,
         },
@@ -844,6 +1032,7 @@ def generate_tiles_and_meta(restyled: np.ndarray, config: dict, out_dir: Path, q
             "viewBox": f"0 0 {w_canon} {h_canon}",
         },
         "tiles": tiles_meta,
+        "tiles4x": tiles4x_meta,
         "sectorGrid": sector_grid,
     }
     (out_dir / "map-meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -1147,7 +1336,7 @@ def main() -> None:
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     build_outer_streets_svg(page, config, args.out_dir / "outer-streets.svg")
-    generate_tiles_and_meta(restyled, config, args.out_dir, args.qa_dir)
+    generate_tiles_and_meta(cleaned, restyled, config, args.out_dir, args.qa_dir)
     if not args.assets_only:
         build_official_seed(page, rgb_orig, config, legend, badges, p_boxes, wcs, atms, args.seed_out)
 

@@ -40,6 +40,13 @@ server {
         add_header X-Content-Type-Options "nosniff" always;
     }
 
+    location /audio/ {
+        alias /opt/mapche/public/audio/;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
     # Rate-limited admin login
     location = /api/auth/login {
         limit_req zone=mapche_login burst=15 nodelay;

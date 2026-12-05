@@ -4,14 +4,14 @@ import { describe, it, expect } from 'vitest';
 import { BLIP_ICONS, BLIP_CATEGORIES, LEONIDA_SWATCHES, BLIP_ICON_KEYS } from '../blip-catalog';
 
 describe('blip-catalog', () => {
-  it('defines 49 authentic GTA radar blips across 6 categories and 8 Leonida swatches', () => {
-    expect(BLIP_ICONS).toHaveLength(49);
-    expect(BLIP_ICON_KEYS).toHaveLength(49);
+  it('defines 50 authentic GTA radar blips across 6 categories and 8 Leonida swatches', () => {
+    expect(BLIP_ICONS).toHaveLength(50);
+    expect(BLIP_ICON_KEYS).toHaveLength(50);
     expect(BLIP_CATEGORIES).toHaveLength(6);
     expect(LEONIDA_SWATCHES).toHaveLength(8);
 
     const keys = new Set(BLIP_ICONS.map((b) => b.key));
-    expect(keys.size).toBe(49);
+    expect(keys.size).toBe(50);
 
     const catIds = new Set(BLIP_CATEGORIES.map((c) => c.id));
     for (const icon of BLIP_ICONS) {

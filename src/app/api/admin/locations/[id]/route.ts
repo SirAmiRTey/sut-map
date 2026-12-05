@@ -105,15 +105,14 @@ export async function PATCH(
     }
   }
 
-  if (d.category_id !== undefined) {
-    const [cat] = await db
-      .select({ id: categories.id })
-      .from(categories)
-      .where(eq(categories.id, d.category_id))
-      .limit(1);
-    if (!cat) {
-      return NextResponse.json({ error: 'دسته‌بندی نامعتبر است.' }, { status: 400 });
-    }
+  const targetCategoryId = d.category_id ?? existing.categoryId;
+  const [targetCat] = await db
+    .select({ id: categories.id, defaultColor: categories.defaultColor })
+    .from(categories)
+    .where(eq(categories.id, targetCategoryId))
+    .limit(1);
+  if (!targetCat) {
+    return NextResponse.json({ error: 'دسته‌بندی نامعتبر است.' }, { status: 400 });
   }
 
   const nextX = d.x_norm ?? existing.xNorm;
@@ -143,7 +142,7 @@ export async function PATCH(
   if (d.x_norm !== undefined) updateValues.xNorm = d.x_norm;
   if (d.y_norm !== undefined) updateValues.yNorm = d.y_norm;
   if (d.icon_key !== undefined) updateValues.iconKey = d.icon_key;
-  if (d.blip_color !== undefined) updateValues.blipColor = d.blip_color.toUpperCase();
+  updateValues.blipColor = targetCat.defaultColor.toUpperCase();
   if (d.min_zoom_tier !== undefined) updateValues.minZoomTier = d.min_zoom_tier;
   if (d.priority !== undefined) updateValues.priority = d.priority;
   if (d.description !== undefined) updateValues.description = d.description?.trim() || null;

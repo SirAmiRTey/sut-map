@@ -6,12 +6,16 @@
   "upscaledHeight": 5742,
   "paddedWidth": 4096,
   "paddedHeight": 6144,
+  "upscaled4xWidth": 7256,
+  "upscaled4xHeight": 11484,
+  "padded4xWidth": 8192,
+  "padded4xHeight": 12288,
   "tileSize": 512,
   "tileOverlap": 1,
   "cols": 8,
   "rows": 12,
   "baseImage": {
-    "src": "/map-assets/base-1024.webp",
+    "src": "/map-assets/base-1024.webp?v=20261205b",
     "width": 1024,
     "height": 1620
   },
@@ -29,7 +33,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r00_c00.webp"
+      "src": "/map-assets/tiles/r00_c00.webp?v=20261205b"
     },
     {
       "row": 0,
@@ -40,7 +44,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r00_c01.webp"
+      "src": "/map-assets/tiles/r00_c01.webp?v=20261205b"
     },
     {
       "row": 0,
@@ -51,7 +55,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r00_c02.webp"
+      "src": "/map-assets/tiles/r00_c02.webp?v=20261205b"
     },
     {
       "row": 0,
@@ -62,7 +66,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r00_c03.webp"
+      "src": "/map-assets/tiles/r00_c03.webp?v=20261205b"
     },
     {
       "row": 0,
@@ -73,7 +77,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r00_c04.webp"
+      "src": "/map-assets/tiles/r00_c04.webp?v=20261205b"
     },
     {
       "row": 0,
@@ -84,7 +88,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r00_c05.webp"
+      "src": "/map-assets/tiles/r00_c05.webp?v=20261205b"
     },
     {
       "row": 0,
@@ -95,7 +99,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r00_c06.webp"
+      "src": "/map-assets/tiles/r00_c06.webp?v=20261205b"
     },
     {
       "row": 0,
@@ -106,7 +110,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r00_c07.webp"
+      "src": "/map-assets/tiles/r00_c07.webp?v=20261205b"
     },
     {
       "row": 1,
@@ -117,7 +121,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r01_c00.webp"
+      "src": "/map-assets/tiles/r01_c00.webp?v=20261205b"
     },
     {
       "row": 1,
@@ -128,7 +132,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r01_c01.webp"
+      "src": "/map-assets/tiles/r01_c01.webp?v=20261205b"
     },
     {
       "row": 1,
@@ -139,7 +143,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r01_c02.webp"
+      "src": "/map-assets/tiles/r01_c02.webp?v=20261205b"
     },
     {
       "row": 1,
@@ -150,7 +154,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r01_c03.webp"
+      "src": "/map-assets/tiles/r01_c03.webp?v=20261205b"
     },
     {
       "row": 1,
@@ -161,7 +165,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r01_c04.webp"
+      "src": "/map-assets/tiles/r01_c04.webp?v=20261205b"
     },
     {
       "row": 1,
@@ -172,7 +176,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r01_c05.webp"
+      "src": "/map-assets/tiles/r01_c05.webp?v=20261205b"
     },
     {
       "row": 1,
@@ -183,7 +187,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r01_c06.webp"
+      "src": "/map-assets/tiles/r01_c06.webp?v=20261205b"
     },
     {
       "row": 1,
@@ -194,7 +198,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r01_c07.webp"
+      "src": "/map-assets/tiles/r01_c07.webp?v=20261205b"
     },
     {
       "row": 2,
@@ -205,7 +209,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r02_c00.webp"
+      "src": "/map-assets/tiles/r02_c00.webp?v=20261205b"
     },
     {
       "row": 2,
@@ -216,7 +220,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r02_c01.webp"
+      "src": "/map-assets/tiles/r02_c01.webp?v=20261205b"
     },
     {
       "row": 2,
@@ -227,7 +231,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r02_c02.webp"
+      "src": "/map-assets/tiles/r02_c02.webp?v=20261205b"
     },
     {
       "row": 2,
@@ -238,7 +242,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r02_c03.webp"
+      "src": "/map-assets/tiles/r02_c03.webp?v=20261205b"
     },
     {
       "row": 2,
@@ -249,7 +253,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r02_c04.webp"
+      "src": "/map-assets/tiles/r02_c04.webp?v=20261205b"
     },
     {
       "row": 2,
@@ -260,7 +264,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r02_c05.webp"
+      "src": "/map-assets/tiles/r02_c05.webp?v=20261205b"
     },
     {
       "row": 2,
@@ -271,7 +275,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r02_c06.webp"
+      "src": "/map-assets/tiles/r02_c06.webp?v=20261205b"
     },
     {
       "row": 2,
@@ -282,7 +286,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r02_c07.webp"
+      "src": "/map-assets/tiles/r02_c07.webp?v=20261205b"
     },
     {
       "row": 3,
@@ -293,7 +297,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r03_c00.webp"
+      "src": "/map-assets/tiles/r03_c00.webp?v=20261205b"
     },
     {
       "row": 3,
@@ -304,7 +308,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r03_c01.webp"
+      "src": "/map-assets/tiles/r03_c01.webp?v=20261205b"
     },
     {
       "row": 3,
@@ -315,7 +319,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r03_c02.webp"
+      "src": "/map-assets/tiles/r03_c02.webp?v=20261205b"
     },
     {
       "row": 3,
@@ -326,7 +330,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r03_c03.webp"
+      "src": "/map-assets/tiles/r03_c03.webp?v=20261205b"
     },
     {
       "row": 3,
@@ -337,7 +341,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r03_c04.webp"
+      "src": "/map-assets/tiles/r03_c04.webp?v=20261205b"
     },
     {
       "row": 3,
@@ -348,7 +352,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r03_c05.webp"
+      "src": "/map-assets/tiles/r03_c05.webp?v=20261205b"
     },
     {
       "row": 3,
@@ -359,7 +363,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r03_c06.webp"
+      "src": "/map-assets/tiles/r03_c06.webp?v=20261205b"
     },
     {
       "row": 3,
@@ -370,7 +374,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r03_c07.webp"
+      "src": "/map-assets/tiles/r03_c07.webp?v=20261205b"
     },
     {
       "row": 4,
@@ -381,7 +385,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r04_c00.webp"
+      "src": "/map-assets/tiles/r04_c00.webp?v=20261205b"
     },
     {
       "row": 4,
@@ -392,7 +396,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r04_c01.webp"
+      "src": "/map-assets/tiles/r04_c01.webp?v=20261205b"
     },
     {
       "row": 4,
@@ -403,7 +407,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r04_c02.webp"
+      "src": "/map-assets/tiles/r04_c02.webp?v=20261205b"
     },
     {
       "row": 4,
@@ -414,7 +418,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r04_c03.webp"
+      "src": "/map-assets/tiles/r04_c03.webp?v=20261205b"
     },
     {
       "row": 4,
@@ -425,7 +429,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r04_c04.webp"
+      "src": "/map-assets/tiles/r04_c04.webp?v=20261205b"
     },
     {
       "row": 4,
@@ -436,7 +440,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r04_c05.webp"
+      "src": "/map-assets/tiles/r04_c05.webp?v=20261205b"
     },
     {
       "row": 4,
@@ -447,7 +451,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r04_c06.webp"
+      "src": "/map-assets/tiles/r04_c06.webp?v=20261205b"
     },
     {
       "row": 4,
@@ -458,7 +462,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r04_c07.webp"
+      "src": "/map-assets/tiles/r04_c07.webp?v=20261205b"
     },
     {
       "row": 5,
@@ -469,7 +473,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r05_c00.webp"
+      "src": "/map-assets/tiles/r05_c00.webp?v=20261205b"
     },
     {
       "row": 5,
@@ -480,7 +484,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r05_c01.webp"
+      "src": "/map-assets/tiles/r05_c01.webp?v=20261205b"
     },
     {
       "row": 5,
@@ -491,7 +495,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r05_c02.webp"
+      "src": "/map-assets/tiles/r05_c02.webp?v=20261205b"
     },
     {
       "row": 5,
@@ -502,7 +506,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r05_c03.webp"
+      "src": "/map-assets/tiles/r05_c03.webp?v=20261205b"
     },
     {
       "row": 5,
@@ -513,7 +517,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r05_c04.webp"
+      "src": "/map-assets/tiles/r05_c04.webp?v=20261205b"
     },
     {
       "row": 5,
@@ -524,7 +528,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r05_c05.webp"
+      "src": "/map-assets/tiles/r05_c05.webp?v=20261205b"
     },
     {
       "row": 5,
@@ -535,7 +539,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r05_c06.webp"
+      "src": "/map-assets/tiles/r05_c06.webp?v=20261205b"
     },
     {
       "row": 5,
@@ -546,7 +550,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r05_c07.webp"
+      "src": "/map-assets/tiles/r05_c07.webp?v=20261205b"
     },
     {
       "row": 6,
@@ -557,7 +561,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r06_c00.webp"
+      "src": "/map-assets/tiles/r06_c00.webp?v=20261205b"
     },
     {
       "row": 6,
@@ -568,7 +572,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r06_c01.webp"
+      "src": "/map-assets/tiles/r06_c01.webp?v=20261205b"
     },
     {
       "row": 6,
@@ -579,7 +583,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r06_c02.webp"
+      "src": "/map-assets/tiles/r06_c02.webp?v=20261205b"
     },
     {
       "row": 6,
@@ -590,7 +594,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r06_c03.webp"
+      "src": "/map-assets/tiles/r06_c03.webp?v=20261205b"
     },
     {
       "row": 6,
@@ -601,7 +605,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r06_c04.webp"
+      "src": "/map-assets/tiles/r06_c04.webp?v=20261205b"
     },
     {
       "row": 6,
@@ -612,7 +616,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r06_c05.webp"
+      "src": "/map-assets/tiles/r06_c05.webp?v=20261205b"
     },
     {
       "row": 6,
@@ -623,7 +627,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r06_c06.webp"
+      "src": "/map-assets/tiles/r06_c06.webp?v=20261205b"
     },
     {
       "row": 6,
@@ -634,7 +638,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r06_c07.webp"
+      "src": "/map-assets/tiles/r06_c07.webp?v=20261205b"
     },
     {
       "row": 7,
@@ -645,7 +649,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r07_c00.webp"
+      "src": "/map-assets/tiles/r07_c00.webp?v=20261205b"
     },
     {
       "row": 7,
@@ -656,7 +660,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r07_c01.webp"
+      "src": "/map-assets/tiles/r07_c01.webp?v=20261205b"
     },
     {
       "row": 7,
@@ -667,7 +671,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r07_c02.webp"
+      "src": "/map-assets/tiles/r07_c02.webp?v=20261205b"
     },
     {
       "row": 7,
@@ -678,7 +682,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r07_c03.webp"
+      "src": "/map-assets/tiles/r07_c03.webp?v=20261205b"
     },
     {
       "row": 7,
@@ -689,7 +693,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r07_c04.webp"
+      "src": "/map-assets/tiles/r07_c04.webp?v=20261205b"
     },
     {
       "row": 7,
@@ -700,7 +704,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r07_c05.webp"
+      "src": "/map-assets/tiles/r07_c05.webp?v=20261205b"
     },
     {
       "row": 7,
@@ -711,7 +715,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r07_c06.webp"
+      "src": "/map-assets/tiles/r07_c06.webp?v=20261205b"
     },
     {
       "row": 7,
@@ -722,7 +726,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r07_c07.webp"
+      "src": "/map-assets/tiles/r07_c07.webp?v=20261205b"
     },
     {
       "row": 8,
@@ -733,7 +737,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r08_c00.webp"
+      "src": "/map-assets/tiles/r08_c00.webp?v=20261205b"
     },
     {
       "row": 8,
@@ -744,7 +748,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r08_c01.webp"
+      "src": "/map-assets/tiles/r08_c01.webp?v=20261205b"
     },
     {
       "row": 8,
@@ -755,7 +759,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r08_c02.webp"
+      "src": "/map-assets/tiles/r08_c02.webp?v=20261205b"
     },
     {
       "row": 8,
@@ -766,7 +770,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r08_c03.webp"
+      "src": "/map-assets/tiles/r08_c03.webp?v=20261205b"
     },
     {
       "row": 8,
@@ -777,7 +781,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r08_c04.webp"
+      "src": "/map-assets/tiles/r08_c04.webp?v=20261205b"
     },
     {
       "row": 8,
@@ -788,7 +792,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r08_c05.webp"
+      "src": "/map-assets/tiles/r08_c05.webp?v=20261205b"
     },
     {
       "row": 8,
@@ -799,7 +803,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r08_c06.webp"
+      "src": "/map-assets/tiles/r08_c06.webp?v=20261205b"
     },
     {
       "row": 8,
@@ -810,7 +814,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r08_c07.webp"
+      "src": "/map-assets/tiles/r08_c07.webp?v=20261205b"
     },
     {
       "row": 9,
@@ -821,7 +825,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r09_c00.webp"
+      "src": "/map-assets/tiles/r09_c00.webp?v=20261205b"
     },
     {
       "row": 9,
@@ -832,7 +836,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r09_c01.webp"
+      "src": "/map-assets/tiles/r09_c01.webp?v=20261205b"
     },
     {
       "row": 9,
@@ -843,7 +847,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r09_c02.webp"
+      "src": "/map-assets/tiles/r09_c02.webp?v=20261205b"
     },
     {
       "row": 9,
@@ -854,7 +858,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r09_c03.webp"
+      "src": "/map-assets/tiles/r09_c03.webp?v=20261205b"
     },
     {
       "row": 9,
@@ -865,7 +869,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r09_c04.webp"
+      "src": "/map-assets/tiles/r09_c04.webp?v=20261205b"
     },
     {
       "row": 9,
@@ -876,7 +880,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r09_c05.webp"
+      "src": "/map-assets/tiles/r09_c05.webp?v=20261205b"
     },
     {
       "row": 9,
@@ -887,7 +891,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r09_c06.webp"
+      "src": "/map-assets/tiles/r09_c06.webp?v=20261205b"
     },
     {
       "row": 9,
@@ -898,7 +902,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r09_c07.webp"
+      "src": "/map-assets/tiles/r09_c07.webp?v=20261205b"
     },
     {
       "row": 10,
@@ -909,7 +913,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r10_c00.webp"
+      "src": "/map-assets/tiles/r10_c00.webp?v=20261205b"
     },
     {
       "row": 10,
@@ -920,7 +924,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r10_c01.webp"
+      "src": "/map-assets/tiles/r10_c01.webp?v=20261205b"
     },
     {
       "row": 10,
@@ -931,7 +935,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r10_c02.webp"
+      "src": "/map-assets/tiles/r10_c02.webp?v=20261205b"
     },
     {
       "row": 10,
@@ -942,7 +946,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r10_c03.webp"
+      "src": "/map-assets/tiles/r10_c03.webp?v=20261205b"
     },
     {
       "row": 10,
@@ -953,7 +957,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r10_c04.webp"
+      "src": "/map-assets/tiles/r10_c04.webp?v=20261205b"
     },
     {
       "row": 10,
@@ -964,7 +968,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r10_c05.webp"
+      "src": "/map-assets/tiles/r10_c05.webp?v=20261205b"
     },
     {
       "row": 10,
@@ -975,7 +979,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r10_c06.webp"
+      "src": "/map-assets/tiles/r10_c06.webp?v=20261205b"
     },
     {
       "row": 10,
@@ -986,7 +990,7 @@
       "h": 513,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r10_c07.webp"
+      "src": "/map-assets/tiles/r10_c07.webp?v=20261205b"
     },
     {
       "row": 11,
@@ -997,7 +1001,7 @@
       "h": 512,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r11_c00.webp"
+      "src": "/map-assets/tiles/r11_c00.webp?v=20261205b"
     },
     {
       "row": 11,
@@ -1008,7 +1012,7 @@
       "h": 512,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r11_c01.webp"
+      "src": "/map-assets/tiles/r11_c01.webp?v=20261205b"
     },
     {
       "row": 11,
@@ -1019,7 +1023,7 @@
       "h": 512,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r11_c02.webp"
+      "src": "/map-assets/tiles/r11_c02.webp?v=20261205b"
     },
     {
       "row": 11,
@@ -1030,7 +1034,7 @@
       "h": 512,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r11_c03.webp"
+      "src": "/map-assets/tiles/r11_c03.webp?v=20261205b"
     },
     {
       "row": 11,
@@ -1041,7 +1045,7 @@
       "h": 512,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r11_c04.webp"
+      "src": "/map-assets/tiles/r11_c04.webp?v=20261205b"
     },
     {
       "row": 11,
@@ -1052,7 +1056,7 @@
       "h": 512,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r11_c05.webp"
+      "src": "/map-assets/tiles/r11_c05.webp?v=20261205b"
     },
     {
       "row": 11,
@@ -1063,7 +1067,7 @@
       "h": 512,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r11_c06.webp"
+      "src": "/map-assets/tiles/r11_c06.webp?v=20261205b"
     },
     {
       "row": 11,
@@ -1074,7 +1078,4233 @@
       "h": 512,
       "logicalW": 512,
       "logicalH": 512,
-      "src": "/map-assets/tiles/r11_c07.webp"
+      "src": "/map-assets/tiles/r11_c07.webp?v=20261205b"
+    }
+  ],
+  "tiles4x": [
+    {
+      "row": 0,
+      "col": 0,
+      "x": 0,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c00.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "x": 512,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c01.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "x": 1024,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c02.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "x": 1536,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c03.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "x": 2048,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c04.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "x": 2560,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c05.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "x": 3072,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c06.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "x": 3584,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c07.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 8,
+      "x": 4096,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c08.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 9,
+      "x": 4608,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c09.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 10,
+      "x": 5120,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c10.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 11,
+      "x": 5632,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c11.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 12,
+      "x": 6144,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c12.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 13,
+      "x": 6656,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c13.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 14,
+      "x": 7168,
+      "y": 0,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c14.webp?v=20261205b"
+    },
+    {
+      "row": 0,
+      "col": 15,
+      "x": 7680,
+      "y": 0,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r00_c15.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "x": 0,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c00.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "x": 512,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c01.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "x": 1024,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c02.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "x": 1536,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c03.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "x": 2048,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c04.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "x": 2560,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c05.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "x": 3072,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c06.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "x": 3584,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c07.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 8,
+      "x": 4096,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c08.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 9,
+      "x": 4608,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c09.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 10,
+      "x": 5120,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c10.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 11,
+      "x": 5632,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c11.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 12,
+      "x": 6144,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c12.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 13,
+      "x": 6656,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c13.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 14,
+      "x": 7168,
+      "y": 512,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c14.webp?v=20261205b"
+    },
+    {
+      "row": 1,
+      "col": 15,
+      "x": 7680,
+      "y": 512,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r01_c15.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "x": 0,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c00.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "x": 512,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c01.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "x": 1024,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c02.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "x": 1536,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c03.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "x": 2048,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c04.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "x": 2560,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c05.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "x": 3072,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c06.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "x": 3584,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c07.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 8,
+      "x": 4096,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c08.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 9,
+      "x": 4608,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c09.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 10,
+      "x": 5120,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c10.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 11,
+      "x": 5632,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c11.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 12,
+      "x": 6144,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c12.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 13,
+      "x": 6656,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c13.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 14,
+      "x": 7168,
+      "y": 1024,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c14.webp?v=20261205b"
+    },
+    {
+      "row": 2,
+      "col": 15,
+      "x": 7680,
+      "y": 1024,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r02_c15.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "x": 0,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c00.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "x": 512,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c01.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "x": 1024,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c02.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "x": 1536,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c03.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "x": 2048,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c04.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "x": 2560,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c05.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "x": 3072,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c06.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "x": 3584,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c07.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 8,
+      "x": 4096,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c08.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 9,
+      "x": 4608,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c09.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 10,
+      "x": 5120,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c10.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 11,
+      "x": 5632,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c11.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 12,
+      "x": 6144,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c12.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 13,
+      "x": 6656,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c13.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 14,
+      "x": 7168,
+      "y": 1536,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c14.webp?v=20261205b"
+    },
+    {
+      "row": 3,
+      "col": 15,
+      "x": 7680,
+      "y": 1536,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r03_c15.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "x": 0,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c00.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "x": 512,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c01.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "x": 1024,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c02.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "x": 1536,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c03.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "x": 2048,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c04.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "x": 2560,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c05.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "x": 3072,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c06.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "x": 3584,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c07.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 8,
+      "x": 4096,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c08.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 9,
+      "x": 4608,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c09.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 10,
+      "x": 5120,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c10.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 11,
+      "x": 5632,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c11.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 12,
+      "x": 6144,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c12.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 13,
+      "x": 6656,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c13.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 14,
+      "x": 7168,
+      "y": 2048,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c14.webp?v=20261205b"
+    },
+    {
+      "row": 4,
+      "col": 15,
+      "x": 7680,
+      "y": 2048,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r04_c15.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "x": 0,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c00.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "x": 512,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c01.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "x": 1024,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c02.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "x": 1536,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c03.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "x": 2048,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c04.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "x": 2560,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c05.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "x": 3072,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c06.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "x": 3584,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c07.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 8,
+      "x": 4096,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c08.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 9,
+      "x": 4608,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c09.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 10,
+      "x": 5120,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c10.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 11,
+      "x": 5632,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c11.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 12,
+      "x": 6144,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c12.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 13,
+      "x": 6656,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c13.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 14,
+      "x": 7168,
+      "y": 2560,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c14.webp?v=20261205b"
+    },
+    {
+      "row": 5,
+      "col": 15,
+      "x": 7680,
+      "y": 2560,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r05_c15.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "x": 0,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c00.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "x": 512,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c01.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "x": 1024,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c02.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "x": 1536,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c03.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "x": 2048,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c04.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "x": 2560,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c05.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "x": 3072,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c06.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "x": 3584,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c07.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 8,
+      "x": 4096,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c08.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 9,
+      "x": 4608,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c09.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 10,
+      "x": 5120,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c10.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 11,
+      "x": 5632,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c11.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 12,
+      "x": 6144,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c12.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 13,
+      "x": 6656,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c13.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 14,
+      "x": 7168,
+      "y": 3072,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c14.webp?v=20261205b"
+    },
+    {
+      "row": 6,
+      "col": 15,
+      "x": 7680,
+      "y": 3072,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r06_c15.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "x": 0,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c00.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "x": 512,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c01.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "x": 1024,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c02.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "x": 1536,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c03.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "x": 2048,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c04.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "x": 2560,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c05.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "x": 3072,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c06.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 7,
+      "x": 3584,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c07.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 8,
+      "x": 4096,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c08.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 9,
+      "x": 4608,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c09.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 10,
+      "x": 5120,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c10.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 11,
+      "x": 5632,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c11.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 12,
+      "x": 6144,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c12.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 13,
+      "x": 6656,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c13.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 14,
+      "x": 7168,
+      "y": 3584,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c14.webp?v=20261205b"
+    },
+    {
+      "row": 7,
+      "col": 15,
+      "x": 7680,
+      "y": 3584,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r07_c15.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 0,
+      "x": 0,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c00.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 1,
+      "x": 512,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c01.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 2,
+      "x": 1024,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c02.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 3,
+      "x": 1536,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c03.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 4,
+      "x": 2048,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c04.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 5,
+      "x": 2560,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c05.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 6,
+      "x": 3072,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c06.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 7,
+      "x": 3584,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c07.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 8,
+      "x": 4096,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c08.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 9,
+      "x": 4608,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c09.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 10,
+      "x": 5120,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c10.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 11,
+      "x": 5632,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c11.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 12,
+      "x": 6144,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c12.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 13,
+      "x": 6656,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c13.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 14,
+      "x": 7168,
+      "y": 4096,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c14.webp?v=20261205b"
+    },
+    {
+      "row": 8,
+      "col": 15,
+      "x": 7680,
+      "y": 4096,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r08_c15.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 0,
+      "x": 0,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c00.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 1,
+      "x": 512,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c01.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 2,
+      "x": 1024,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c02.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 3,
+      "x": 1536,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c03.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 4,
+      "x": 2048,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c04.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 5,
+      "x": 2560,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c05.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 6,
+      "x": 3072,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c06.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 7,
+      "x": 3584,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c07.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 8,
+      "x": 4096,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c08.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 9,
+      "x": 4608,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c09.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 10,
+      "x": 5120,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c10.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 11,
+      "x": 5632,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c11.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 12,
+      "x": 6144,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c12.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 13,
+      "x": 6656,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c13.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 14,
+      "x": 7168,
+      "y": 4608,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c14.webp?v=20261205b"
+    },
+    {
+      "row": 9,
+      "col": 15,
+      "x": 7680,
+      "y": 4608,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r09_c15.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 0,
+      "x": 0,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c00.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 1,
+      "x": 512,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c01.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 2,
+      "x": 1024,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c02.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 3,
+      "x": 1536,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c03.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 4,
+      "x": 2048,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c04.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 5,
+      "x": 2560,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c05.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 6,
+      "x": 3072,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c06.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 7,
+      "x": 3584,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c07.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 8,
+      "x": 4096,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c08.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 9,
+      "x": 4608,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c09.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 10,
+      "x": 5120,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c10.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 11,
+      "x": 5632,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c11.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 12,
+      "x": 6144,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c12.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 13,
+      "x": 6656,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c13.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 14,
+      "x": 7168,
+      "y": 5120,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c14.webp?v=20261205b"
+    },
+    {
+      "row": 10,
+      "col": 15,
+      "x": 7680,
+      "y": 5120,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r10_c15.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 0,
+      "x": 0,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c00.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 1,
+      "x": 512,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c01.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 2,
+      "x": 1024,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c02.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 3,
+      "x": 1536,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c03.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 4,
+      "x": 2048,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c04.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 5,
+      "x": 2560,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c05.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 6,
+      "x": 3072,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c06.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 7,
+      "x": 3584,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c07.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 8,
+      "x": 4096,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c08.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 9,
+      "x": 4608,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c09.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 10,
+      "x": 5120,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c10.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 11,
+      "x": 5632,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c11.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 12,
+      "x": 6144,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c12.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 13,
+      "x": 6656,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c13.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 14,
+      "x": 7168,
+      "y": 5632,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c14.webp?v=20261205b"
+    },
+    {
+      "row": 11,
+      "col": 15,
+      "x": 7680,
+      "y": 5632,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r11_c15.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 0,
+      "x": 0,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c00.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 1,
+      "x": 512,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c01.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 2,
+      "x": 1024,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c02.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 3,
+      "x": 1536,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c03.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 4,
+      "x": 2048,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c04.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 5,
+      "x": 2560,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c05.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 6,
+      "x": 3072,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c06.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 7,
+      "x": 3584,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c07.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 8,
+      "x": 4096,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c08.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 9,
+      "x": 4608,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c09.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 10,
+      "x": 5120,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c10.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 11,
+      "x": 5632,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c11.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 12,
+      "x": 6144,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c12.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 13,
+      "x": 6656,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c13.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 14,
+      "x": 7168,
+      "y": 6144,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c14.webp?v=20261205b"
+    },
+    {
+      "row": 12,
+      "col": 15,
+      "x": 7680,
+      "y": 6144,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r12_c15.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 0,
+      "x": 0,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c00.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 1,
+      "x": 512,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c01.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 2,
+      "x": 1024,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c02.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 3,
+      "x": 1536,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c03.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 4,
+      "x": 2048,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c04.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 5,
+      "x": 2560,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c05.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 6,
+      "x": 3072,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c06.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 7,
+      "x": 3584,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c07.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 8,
+      "x": 4096,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c08.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 9,
+      "x": 4608,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c09.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 10,
+      "x": 5120,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c10.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 11,
+      "x": 5632,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c11.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 12,
+      "x": 6144,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c12.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 13,
+      "x": 6656,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c13.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 14,
+      "x": 7168,
+      "y": 6656,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c14.webp?v=20261205b"
+    },
+    {
+      "row": 13,
+      "col": 15,
+      "x": 7680,
+      "y": 6656,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r13_c15.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 0,
+      "x": 0,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c00.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 1,
+      "x": 512,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c01.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 2,
+      "x": 1024,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c02.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 3,
+      "x": 1536,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c03.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 4,
+      "x": 2048,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c04.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 5,
+      "x": 2560,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c05.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 6,
+      "x": 3072,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c06.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 7,
+      "x": 3584,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c07.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 8,
+      "x": 4096,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c08.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 9,
+      "x": 4608,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c09.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 10,
+      "x": 5120,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c10.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 11,
+      "x": 5632,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c11.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 12,
+      "x": 6144,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c12.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 13,
+      "x": 6656,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c13.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 14,
+      "x": 7168,
+      "y": 7168,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c14.webp?v=20261205b"
+    },
+    {
+      "row": 14,
+      "col": 15,
+      "x": 7680,
+      "y": 7168,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r14_c15.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 0,
+      "x": 0,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c00.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 1,
+      "x": 512,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c01.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 2,
+      "x": 1024,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c02.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 3,
+      "x": 1536,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c03.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 4,
+      "x": 2048,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c04.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 5,
+      "x": 2560,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c05.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 6,
+      "x": 3072,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c06.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 7,
+      "x": 3584,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c07.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 8,
+      "x": 4096,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c08.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 9,
+      "x": 4608,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c09.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 10,
+      "x": 5120,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c10.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 11,
+      "x": 5632,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c11.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 12,
+      "x": 6144,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c12.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 13,
+      "x": 6656,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c13.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 14,
+      "x": 7168,
+      "y": 7680,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c14.webp?v=20261205b"
+    },
+    {
+      "row": 15,
+      "col": 15,
+      "x": 7680,
+      "y": 7680,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r15_c15.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 0,
+      "x": 0,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c00.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 1,
+      "x": 512,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c01.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 2,
+      "x": 1024,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c02.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 3,
+      "x": 1536,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c03.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 4,
+      "x": 2048,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c04.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 5,
+      "x": 2560,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c05.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 6,
+      "x": 3072,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c06.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 7,
+      "x": 3584,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c07.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 8,
+      "x": 4096,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c08.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 9,
+      "x": 4608,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c09.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 10,
+      "x": 5120,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c10.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 11,
+      "x": 5632,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c11.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 12,
+      "x": 6144,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c12.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 13,
+      "x": 6656,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c13.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 14,
+      "x": 7168,
+      "y": 8192,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c14.webp?v=20261205b"
+    },
+    {
+      "row": 16,
+      "col": 15,
+      "x": 7680,
+      "y": 8192,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r16_c15.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 0,
+      "x": 0,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c00.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 1,
+      "x": 512,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c01.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 2,
+      "x": 1024,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c02.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 3,
+      "x": 1536,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c03.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 4,
+      "x": 2048,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c04.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 5,
+      "x": 2560,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c05.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 6,
+      "x": 3072,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c06.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 7,
+      "x": 3584,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c07.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 8,
+      "x": 4096,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c08.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 9,
+      "x": 4608,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c09.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 10,
+      "x": 5120,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c10.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 11,
+      "x": 5632,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c11.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 12,
+      "x": 6144,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c12.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 13,
+      "x": 6656,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c13.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 14,
+      "x": 7168,
+      "y": 8704,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c14.webp?v=20261205b"
+    },
+    {
+      "row": 17,
+      "col": 15,
+      "x": 7680,
+      "y": 8704,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r17_c15.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 0,
+      "x": 0,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c00.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 1,
+      "x": 512,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c01.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 2,
+      "x": 1024,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c02.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 3,
+      "x": 1536,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c03.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 4,
+      "x": 2048,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c04.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 5,
+      "x": 2560,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c05.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 6,
+      "x": 3072,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c06.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 7,
+      "x": 3584,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c07.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 8,
+      "x": 4096,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c08.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 9,
+      "x": 4608,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c09.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 10,
+      "x": 5120,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c10.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 11,
+      "x": 5632,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c11.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 12,
+      "x": 6144,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c12.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 13,
+      "x": 6656,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c13.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 14,
+      "x": 7168,
+      "y": 9216,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c14.webp?v=20261205b"
+    },
+    {
+      "row": 18,
+      "col": 15,
+      "x": 7680,
+      "y": 9216,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r18_c15.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 0,
+      "x": 0,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c00.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 1,
+      "x": 512,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c01.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 2,
+      "x": 1024,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c02.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 3,
+      "x": 1536,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c03.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 4,
+      "x": 2048,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c04.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 5,
+      "x": 2560,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c05.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 6,
+      "x": 3072,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c06.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 7,
+      "x": 3584,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c07.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 8,
+      "x": 4096,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c08.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 9,
+      "x": 4608,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c09.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 10,
+      "x": 5120,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c10.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 11,
+      "x": 5632,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c11.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 12,
+      "x": 6144,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c12.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 13,
+      "x": 6656,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c13.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 14,
+      "x": 7168,
+      "y": 9728,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c14.webp?v=20261205b"
+    },
+    {
+      "row": 19,
+      "col": 15,
+      "x": 7680,
+      "y": 9728,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r19_c15.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 0,
+      "x": 0,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c00.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 1,
+      "x": 512,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c01.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 2,
+      "x": 1024,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c02.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 3,
+      "x": 1536,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c03.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 4,
+      "x": 2048,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c04.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 5,
+      "x": 2560,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c05.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 6,
+      "x": 3072,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c06.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 7,
+      "x": 3584,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c07.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 8,
+      "x": 4096,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c08.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 9,
+      "x": 4608,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c09.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 10,
+      "x": 5120,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c10.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 11,
+      "x": 5632,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c11.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 12,
+      "x": 6144,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c12.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 13,
+      "x": 6656,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c13.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 14,
+      "x": 7168,
+      "y": 10240,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c14.webp?v=20261205b"
+    },
+    {
+      "row": 20,
+      "col": 15,
+      "x": 7680,
+      "y": 10240,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r20_c15.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 0,
+      "x": 0,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c00.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 1,
+      "x": 512,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c01.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 2,
+      "x": 1024,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c02.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 3,
+      "x": 1536,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c03.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 4,
+      "x": 2048,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c04.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 5,
+      "x": 2560,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c05.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 6,
+      "x": 3072,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c06.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 7,
+      "x": 3584,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c07.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 8,
+      "x": 4096,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c08.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 9,
+      "x": 4608,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c09.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 10,
+      "x": 5120,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c10.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 11,
+      "x": 5632,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c11.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 12,
+      "x": 6144,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c12.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 13,
+      "x": 6656,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c13.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 14,
+      "x": 7168,
+      "y": 10752,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c14.webp?v=20261205b"
+    },
+    {
+      "row": 21,
+      "col": 15,
+      "x": 7680,
+      "y": 10752,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r21_c15.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 0,
+      "x": 0,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c00.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 1,
+      "x": 512,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c01.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 2,
+      "x": 1024,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c02.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 3,
+      "x": 1536,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c03.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 4,
+      "x": 2048,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c04.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 5,
+      "x": 2560,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c05.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 6,
+      "x": 3072,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c06.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 7,
+      "x": 3584,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c07.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 8,
+      "x": 4096,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c08.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 9,
+      "x": 4608,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c09.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 10,
+      "x": 5120,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c10.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 11,
+      "x": 5632,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c11.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 12,
+      "x": 6144,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c12.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 13,
+      "x": 6656,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c13.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 14,
+      "x": 7168,
+      "y": 11264,
+      "w": 513,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c14.webp?v=20261205b"
+    },
+    {
+      "row": 22,
+      "col": 15,
+      "x": 7680,
+      "y": 11264,
+      "w": 512,
+      "h": 513,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r22_c15.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 0,
+      "x": 0,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c00.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 1,
+      "x": 512,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c01.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 2,
+      "x": 1024,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c02.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 3,
+      "x": 1536,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c03.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 4,
+      "x": 2048,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c04.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 5,
+      "x": 2560,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c05.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 6,
+      "x": 3072,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c06.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 7,
+      "x": 3584,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c07.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 8,
+      "x": 4096,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c08.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 9,
+      "x": 4608,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c09.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 10,
+      "x": 5120,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c10.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 11,
+      "x": 5632,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c11.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 12,
+      "x": 6144,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c12.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 13,
+      "x": 6656,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c13.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 14,
+      "x": 7168,
+      "y": 11776,
+      "w": 513,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c14.webp?v=20261205b"
+    },
+    {
+      "row": 23,
+      "col": 15,
+      "x": 7680,
+      "y": 11776,
+      "w": 512,
+      "h": 512,
+      "logicalW": 512,
+      "logicalH": 512,
+      "src": "/map-assets/tiles-4x/r23_c15.webp?v=20261205b"
     }
   ],
   "sectorGrid": {
