@@ -255,6 +255,9 @@ test.describe('Student Mobile UX (375x812)', () => {
     await expect(page.getByRole('listbox')).toContainText('کامپیوتر');
     await expect(page.getByRole('listbox')).not.toContainText('شریف نت');
 
+    await searchInput.fill('ال ای');
+    await expect(page.getByRole('listbox')).toContainText('لاو گاردن');
+
     // Vibe controls: SFX muted by default, Retro mode non-blocking
     const audioBtn = page.getByRole('button', { name: /صدا/ });
     await expect(audioBtn).toHaveAttribute('aria-pressed', 'false');

@@ -49,15 +49,19 @@ test.describe('API, Security, Upload Hardening & Seed Integrity', () => {
       expect(loc.slug.startsWith('atm-')).toBe(false);
       if (loc.slug === 'din') {
         expect(loc.aliases).toContain('سلف مرکزی');
+      } else if (loc.slug === 'love-garden') {
+        expect(loc.aliases).toEqual(expect.arrayContaining(['ال ای', 'کامپیوتر لوپ', 'باغ لاو']));
       } else {
         expect(loc.aliases).toEqual([]);
       }
     }
 
-    // Unknown slug returns 404 publicly, while LIB, CHE and JAKOZ are published
+    // Unknown/retired slug returns 404 publicly, while LIB, CHE, JAKOZ, and LOVE-GARDEN are published
     expect((await request.get('/api/locations/nonexistent-e2e-draft')).status()).toBe(404);
+    expect((await request.get('/api/locations/wsh-g3-1')).status()).toBe(404);
     expect((await request.get('/api/locations/lib')).status()).toBe(200);
     expect((await request.get('/api/locations/jakoz')).status()).toBe(200);
+    expect((await request.get('/api/locations/love-garden')).status()).toBe(200);
     const cheRes = await request.get('/api/locations/che');
     expect(cheRes.status()).toBe(200);
     const cheJson = await cheRes.json();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sut-map-assets-v1';
+const CACHE_NAME = 'sut-map-assets-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

@@ -672,8 +672,81 @@ def build_outer_streets_svg(page: pymupdf.Page, config: dict, out_path: Path) ->
     out_path.write_text(svg_content, encoding="utf-8")
 
 
+def apply_love_garden_patch_2x(upscaled_2x: Image.Image, config: dict) -> Image.Image:
+    """Replace the demolished western bay of the workshop block (east of CMP) with Love Garden park at 2x."""
+    arr = np.array(upscaled_2x, dtype=np.uint8)
+    plaza_rgb = tuple(int(v) for v in config["rbf_restyle"]["ground_plaza_rgb"])
+    rim_rgb = tuple(int(v) for v in config["rbf_restyle"]["building_outline_rgb"])
+
+    # Outer demolished western bay polygon in 2x (3628x5742) coordinates
+    clear_poly = np.array([[2073, 3634], [2261, 3674], [2188, 4090], [2002, 4058]], dtype=np.int32)
+    cv2.fillPoly(arr, [clear_poly], plaza_rgb, lineType=cv2.LINE_AA)
+
+    # Park lawn & garden frame inset neatly from surrounding sidewalks/roads
+    lawn_poly = np.array([[2088, 3654], [2242, 3682], [2174, 4078], [2020, 4050]], dtype=np.int32)
+    cv2.fillPoly(arr, [lawn_poly], (16, 36, 40), lineType=cv2.LINE_AA)
+    cv2.polylines(arr, [lawn_poly], isClosed=True, color=(26, 62, 58), thickness=3, lineType=cv2.LINE_AA)
+
+    # Curved walkway looping from north-west corner around the pond to south-west exit
+    walkway_pts = np.array(
+        [
+            [2096, 3664],
+            [2086, 3750],
+            [2078, 3845],
+            [2092, 3935],
+            [2072, 4035],
+        ],
+        dtype=np.int32,
+    )
+    cv2.polylines(arr, [walkway_pts], isClosed=False, color=(38, 48, 76), thickness=22, lineType=cv2.LINE_AA)
+
+    east_path_pts = np.array(
+        [
+            [2196, 3684],
+            [2162, 3745],
+            [2132, 3810],
+            [2138, 3895],
+            [2164, 3970],
+            [2138, 4054],
+        ],
+        dtype=np.int32,
+    )
+    cv2.polylines(arr, [east_path_pts], isClosed=False, color=(36, 46, 72), thickness=16, lineType=cv2.LINE_AA)
+
+    # Signature figure-8 / curved pond ("Computer Loop" / Love Garden)
+    cv2.ellipse(arr, (2174, 3792), (24, 36), -10, 0, 360, (52, 108, 146), -1, lineType=cv2.LINE_AA)
+    cv2.ellipse(arr, (2174, 3792), (21, 33), -10, 0, 360, (23, 75, 110), -1, lineType=cv2.LINE_AA)
+    cv2.ellipse(arr, (2164, 3846), (26, 34), 12, 0, 360, (52, 108, 146), -1, lineType=cv2.LINE_AA)
+    cv2.ellipse(arr, (2164, 3846), (23, 31), 12, 0, 360, (23, 75, 110), -1, lineType=cv2.LINE_AA)
+    cv2.ellipse(arr, (2169, 3819), (16, 22), 0, 0, 360, (23, 75, 110), -1, lineType=cv2.LINE_AA)
+
+    # Tree canopy circles matching existing Leonida campus parks
+    trees = [
+        (2122, 3696, 18),
+        (2154, 3706, 15),
+        (2124, 3748, 16),
+        (2108, 3794, 15),
+        (2106, 3868, 17),
+        (2120, 3928, 19),
+        (2066, 3905, 15),
+        (2056, 3968, 17),
+        (2098, 3992, 18),
+        (2136, 4012, 16),
+        (2052, 4022, 14),
+        (2192, 3898, 15),
+        (2176, 3952, 14),
+    ]
+    for tx, ty, tr in trees:
+        cv2.circle(arr, (tx, ty), tr, (30, 72, 65), -1, lineType=cv2.LINE_AA)
+        cv2.circle(arr, (tx, ty), max(4, tr - 3), (22, 59, 54), -1, lineType=cv2.LINE_AA)
+
+    # Crisp new western wall for surviving workshop building
+    cv2.line(arr, (2261, 3674), (2190, 4090), rim_rgb, thickness=3, lineType=cv2.LINE_AA)
+    return Image.fromarray(arr, mode="RGB")
+
+
 def generate_tiles_and_meta(restyled: np.ndarray, config: dict, out_dir: Path, qa_dir: Path | None) -> None:
-    """Upscale 2x Lanczos (3628x5742), export base-1024.webp, pad bottom-right to 4096x6144, slice 96 tiles, write map-meta.json."""
+    """Upscale 2x Lanczos (3628x5742), apply Love Garden patch, export base-1024.webp, pad bottom-right to 4096x6144, slice 96 tiles, write map-meta.json."""
     out_dir.mkdir(parents=True, exist_ok=True)
     tiles_dir = out_dir / "tiles"
     tiles_dir.mkdir(parents=True, exist_ok=True)
@@ -688,10 +761,9 @@ def generate_tiles_and_meta(restyled: np.ndarray, config: dict, out_dir: Path, q
     overlap = 1
 
     pil_1x = Image.fromarray(restyled, mode="RGB")
-    base_1024 = pil_1x.resize((1024, 1620), Image.Resampling.LANCZOS)
+    upscaled_2x = apply_love_garden_patch_2x(pil_1x.resize((w_2x, h_2x), Image.Resampling.LANCZOS), config)
+    base_1024 = upscaled_2x.resize((1024, 1620), Image.Resampling.LANCZOS)
     base_1024.save(out_dir / "base-1024.webp", format="WEBP", quality=90, method=4)
-
-    upscaled_2x = pil_1x.resize((w_2x, h_2x), Image.Resampling.LANCZOS)
 
     if qa_dir is not None:
         qa_dir.mkdir(parents=True, exist_ok=True)
@@ -1055,6 +1127,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parent.parent / "public" / "map-assets")
     parser.add_argument("--seed-out", type=Path, default=Path(__file__).resolve().parent.parent / "data" / "official-map-seed.json")
     parser.add_argument("--qa-dir", type=Path, default=None)
+    parser.add_argument("--assets-only", action="store_true", help="Regenerate map raster/tiles without overwriting official-map-seed.json")
     args = parser.parse_args()
 
     config = json.loads(args.masks.read_text(encoding="utf-8"))
@@ -1075,7 +1148,8 @@ def main() -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     build_outer_streets_svg(page, config, args.out_dir / "outer-streets.svg")
     generate_tiles_and_meta(restyled, config, args.out_dir, args.qa_dir)
-    build_official_seed(page, rgb_orig, config, legend, badges, p_boxes, wcs, atms, args.seed_out)
+    if not args.assets_only:
+        build_official_seed(page, rgb_orig, config, legend, badges, p_boxes, wcs, atms, args.seed_out)
 
     print(
         f"Prepared map-che assets successfully: "

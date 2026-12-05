@@ -3,7 +3,7 @@
     "source": "curated-db-snapshot",
     "totalCategories": 8,
     "totalLocations": 83,
-    "totalAliases": 1
+    "totalAliases": 4
   },
   "categories": [
     {
@@ -655,22 +655,6 @@
       "min_zoom_tier": 1,
       "priority": 92,
       "description": "دانشکده مهندسی کامپیوتر دانشگاه صنعتی شریف در بخش مرکزی پردیس",
-      "is_published": true,
-      "aliases": []
-    },
-    {
-      "slug": "wsh-g3-1",
-      "official_name": "کارگاه ها",
-      "pdf_code": "WSH",
-      "grid_ref": "G3",
-      "category_slug": "labs-it",
-      "x_norm": 0.588379,
-      "y_norm": 0.680041,
-      "icon_key": "wrench_garage",
-      "blip_color": "#00E5FF",
-      "min_zoom_tier": 2,
-      "priority": 65,
-      "description": null,
       "is_published": true,
       "aliases": []
     },
@@ -1393,6 +1377,26 @@
       "description": "محوطه مرکزی روبه‌روی ساختمان ابن‌سینا، فضای سبز و محل تجمع اصلی دانشجویان در مرکز پردیس",
       "is_published": true,
       "aliases": []
+    },
+    {
+      "slug": "love-garden",
+      "official_name": "لاو گاردن",
+      "pdf_code": "LG",
+      "grid_ref": "G3",
+      "category_slug": "interesting-places",
+      "x_norm": 0.588203,
+      "y_norm": 0.668757,
+      "icon_key": "park_palm",
+      "blip_color": "#34E89E",
+      "min_zoom_tier": 1,
+      "priority": 88,
+      "description": "باغ لاو (ال‌ای / Computer Loop)؛ فضای سبز و حوضچه روبه‌روی دانشکده مهندسی کامپیوتر برای استراحت، گپ‌وگفت و قرارهای بچه‌های شریف.",
+      "is_published": true,
+      "aliases": [
+        "ال ای",
+        "کامپیوتر لوپ",
+        "باغ لاو"
+      ]
     }
   ]
 }
