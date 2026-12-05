@@ -1,4 +1,12 @@
 const CACHE_NAME = 'sut-map-assets-v3';
+const MAX_CACHE_ENTRIES = 200;
+
+async function trimCache(cache) {
+  const keys = await cache.keys();
+  if (keys.length <= MAX_CACHE_ENTRIES) return;
+  const excess = keys.length - MAX_CACHE_ENTRIES;
+  await Promise.all(keys.slice(0, excess).map((key) => cache.delete(key)));
+}
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -50,7 +58,13 @@ self.addEventListener('fetch', (event) => {
       return fetch(request).then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+          caches
+            .open(CACHE_NAME)
+            .then(async (cache) => {
+              await cache.put(request, clone);
+              await trimCache(cache);
+            })
+            .catch(() => {});
         }
         return response;
       });

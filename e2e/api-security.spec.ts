@@ -107,12 +107,12 @@ test.describe('API, Security, Upload Hardening & Seed Integrity', () => {
     expect((await request.get('/api/admin/users')).status()).toBe(401);
     expect((await request.get('/api/auth/me')).status()).toBe(401);
 
-    // Inactive admin blocked
+    // Inactive admin returns uniform 401 (no account status enumeration)
     const inactiveRes = await request.post('/api/auth/login', {
       headers: { 'X-Real-IP': '10.99.1.5' },
       data: { username: 'e2e_inactive', password: 'E2eInactivePass!2026' },
     });
-    expect(inactiveRes.status()).toBe(403);
+    expect(inactiveRes.status()).toBe(401);
 
     // NAT-safe test: lock e2e_editor on unique IP without locking e2e_superadmin on SAME IP!
     const natIp = `10.${Math.floor(Math.random() * 200) + 20}.${Math.floor(Math.random() * 200) + 20}.10`;
@@ -317,6 +317,137 @@ test.describe('API, Security, Upload Hardening & Seed Integrity', () => {
       await api.delete(`/api/admin/categories/${catA.category.id}`).catch(() => {});
       await api.delete(`/api/admin/categories/${catB.category.id}`).catch(() => {});
       await api.dispose();
+    }
+  });
+
+  test('Security headers, JSON-LD XSS escaping, LIKE wildcard & alias cap, and session invalidation', async ({
+    request,
+    playwright,
+  }) => {
+    const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:3010';
+
+    // 1. Security headers on HTML route
+    const homeRes = await request.get('/');
+    expect(homeRes.status()).toBe(200);
+    const homeHeaders = homeRes.headers();
+    expect(homeHeaders['x-frame-options']).toBe('DENY');
+    expect(homeHeaders['x-content-type-options']).toBe('nosniff');
+    expect(homeHeaders['content-security-policy']).toContain("default-src 'self'");
+    expect(homeHeaders['content-security-policy']).toContain("object-src 'none'");
+    expect(homeHeaders['content-security-policy']).toContain("frame-ancestors 'none'");
+
+    // 2. LIKE wildcard escaping on /api/locations?q=%
+    const pctRes = await request.get('/api/locations?q=%25');
+    expect(pctRes.status()).toBe(200);
+    const pctJson = (await pctRes.json()) as { locations: unknown[] };
+    expect(pctJson.locations.length).toBe(0);
+
+    // 3. Authenticated tests: alias cap, JSON-LD XSS escaping, session invalidation
+    const adminCtx = await playwright.request.newContext({ baseURL });
+    const adminLogin = await adminCtx.post('/api/auth/login', {
+      headers: { 'X-Real-IP': '10.99.2.10' },
+      data: { username: 'e2e_superadmin', password: 'E2eSuperPass!2026' },
+    });
+    expect(adminLogin.status()).toBe(200);
+
+    const runId = Date.now().toString(36);
+    const catRes = await adminCtx.post('/api/admin/categories', {
+      data: { slug: `e2e-xss-cat-${runId}`, name_fa: `دسته امنیت ${runId}` },
+    });
+    expect(catRes.status()).toBe(201);
+    const catId = (await catRes.json()).category.id as number;
+
+    // 3a. Alias array cap (>50 rejected with 400)
+    const tooManyAliases = Array.from({ length: 51 }, (_, i) => `alias_${i}`);
+    const aliasCapRes = await adminCtx.post('/api/admin/locations', {
+      data: {
+        slug: `e2e-aliascap-${runId}`,
+        official_name: 'تست سقف نام مستعار',
+        category_id: catId,
+        x_norm: 0.5,
+        y_norm: 0.5,
+        aliases: tooManyAliases,
+      },
+    });
+    expect(aliasCapRes.status()).toBe(400);
+
+    // 3b. JSON-LD XSS escaping
+    const xssSlug = `e2e-jsonld-${runId}`;
+    const xssPinRes = await adminCtx.post('/api/admin/locations', {
+      data: {
+        slug: xssSlug,
+        official_name: 'مکان </script><script>alert(1)</script> تست',
+        category_id: catId,
+        x_norm: 0.5,
+        y_norm: 0.5,
+        description: 'توضیح & تست > ۱',
+        is_published: true,
+      },
+    });
+    expect(xssPinRes.status()).toBe(201);
+    const xssPinId = (await xssPinRes.json()).location.id as number;
+
+    // 3c. Temporary admin for logout & change-password session invalidation
+    const tempUsername = `e2e_sess_${runId}`;
+    const tempPass1 = 'TempPass!2026A';
+    const tempPass2 = 'TempPass!2026B';
+    const createTemp = await adminCtx.post('/api/admin/users', {
+      data: { username: tempUsername, password: tempPass1, role: 'editor' },
+    });
+    expect(createTemp.status()).toBe(201);
+    const tempUserId = (await createTemp.json()).user.id as number;
+
+    const ctxA = await playwright.request.newContext({ baseURL });
+    const ctxB = await playwright.request.newContext({ baseURL });
+
+    try {
+      const pageHtml = await (await request.get(`/location/${xssSlug}`)).text();
+      expect(pageHtml).not.toContain('</script><script>alert(1)</script>');
+      expect(pageHtml).toContain('\\u003c/script\\u003e\\u003cscript\\u003ealert(1)\\u003c/script\\u003e');
+
+      // Login two separate sessions for temp user
+      expect(
+        (
+          await ctxA.post('/api/auth/login', {
+            headers: { 'X-Real-IP': '10.99.2.21' },
+            data: { username: tempUsername, password: tempPass1 },
+          })
+        ).status(),
+      ).toBe(200);
+      expect(
+        (
+          await ctxB.post('/api/auth/login', {
+            headers: { 'X-Real-IP': '10.99.2.22' },
+            data: { username: tempUsername, password: tempPass1 },
+          })
+        ).status(),
+      ).toBe(200);
+
+      expect((await ctxA.get('/api/auth/me')).status()).toBe(200);
+      expect((await ctxB.get('/api/auth/me')).status()).toBe(200);
+
+      // Change password in ctxA -> invalidates ctxB's session
+      const chgRes = await ctxA.post('/api/auth/change-password', {
+        data: {
+          currentPassword: tempPass1,
+          newPassword: tempPass2,
+          confirmPassword: tempPass2,
+        },
+      });
+      expect(chgRes.status()).toBe(200);
+      expect((await ctxB.get('/api/auth/me')).status()).toBe(401);
+
+      // Logout ctxA -> invalidates ctxA's session
+      const logoutRes = await ctxA.post('/api/auth/logout');
+      expect(logoutRes.status()).toBe(200);
+      expect((await ctxA.get('/api/auth/me')).status()).toBe(401);
+    } finally {
+      await ctxA.dispose();
+      await ctxB.dispose();
+      await adminCtx.patch(`/api/admin/users/${tempUserId}`, { data: { isActive: false } }).catch(() => {});
+      await adminCtx.delete(`/api/admin/locations/${xssPinId}`).catch(() => {});
+      await adminCtx.delete(`/api/admin/categories/${catId}`).catch(() => {});
+      await adminCtx.dispose();
     }
   });
 });

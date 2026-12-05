@@ -10,6 +10,10 @@ import {
 
 export const dynamic = 'force-dynamic';
 
+function escapeLikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, '\\$&');
+}
+
 export async function GET(req: NextRequest) {
   try {
     const rawQ = req.nextUrl.searchParams.get('q') ?? '';
@@ -24,8 +28,10 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ locations: [] }, { status: 200 });
     }
 
-    const likePattern = `%${qNorm}%`;
-    const compactLike = `%${qCompact}%`;
+    const escapedNorm = escapeLikePattern(qNorm);
+    const escapedCompact = escapeLikePattern(qCompact);
+    const likePattern = `%${escapedNorm}%`;
+    const compactLike = `%${escapedCompact}%`;
     const useTrgm = qCompact.length >= 3;
 
     // Fetch candidate published locations matching via ILIKE/prefix or pg_trgm similarity
@@ -52,8 +58,8 @@ export async function GET(req: NextRequest) {
       .leftJoin(locationAliases, eq(locationAliases.locationId, locations.id))
       .where(
         sql`${locations.isPublished} = TRUE AND (
-          ${ilike(locations.pdfCode, `${qCompact}%`)}
-          OR ${ilike(locations.pdfCode, `%${qCompact}%`)}
+          ${ilike(locations.pdfCode, `${escapedCompact}%`)}
+          OR ${ilike(locations.pdfCode, `%${escapedCompact}%`)}
           OR ${ilike(locations.normalizedOfficialName, likePattern)}
           OR ${ilike(locations.compactOfficialName, compactLike)}
           OR ${ilike(locationAliases.normalizedAlias, likePattern)}
@@ -126,7 +132,7 @@ export async function GET(req: NextRequest) {
     }
 
     // Fallback: if pg_trgm returned 0 because of multi-word tokens or subtle typos,
-    // score across published locations in memory (campus dataset is small ~126-500 rows)
+    // score across published locations in memory (capped to avoid unbounded DB/CPU DoS)
     if (scored.length === 0 && qCompact.length >= 2) {
       const allPub = await db
         .select({
@@ -148,14 +154,21 @@ export async function GET(req: NextRequest) {
         })
         .from(locations)
         .innerJoin(categories, eq(locations.categoryId, categories.id))
-        .where(eq(locations.isPublished, true));
+        .where(eq(locations.isPublished, true))
+        .limit(300);
 
-      const allAliases = await db.select().from(locationAliases);
       const allAliasesMap = new Map<number, string[]>();
-      for (const a of allAliases) {
-        const list = allAliasesMap.get(a.locationId) ?? [];
-        list.push(a.alias);
-        allAliasesMap.set(a.locationId, list);
+      if (allPub.length > 0) {
+        const pubIds = allPub.map((r) => r.id);
+        const allAliases = await db
+          .select()
+          .from(locationAliases)
+          .where(sql`${locationAliases.locationId} IN (${sql.join(pubIds.map((id) => sql`${id}`), sql`, `)})`);
+        for (const a of allAliases) {
+          const list = allAliasesMap.get(a.locationId) ?? [];
+          list.push(a.alias);
+          allAliasesMap.set(a.locationId, list);
+        }
       }
 
       for (const row of allPub) {

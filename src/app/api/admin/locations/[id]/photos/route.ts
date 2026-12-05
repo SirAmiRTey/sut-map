@@ -6,10 +6,32 @@ import { locationPhotos, locations } from '@/db/schema';
 import { assertCsrfOrigin, requireAdminApi } from '@/lib/auth';
 import {
   deleteStoredPhotoFiles,
+  MAX_FILES_PER_REQUEST,
   MAX_REQUEST_BYTES,
   processAndStorePhoto,
   UploadValidationError,
 } from '@/lib/upload';
+
+async function readBodyWithLimit(req: NextRequest, maxBytes: number): Promise<Buffer | null> {
+  if (!req.body) return Buffer.alloc(0);
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) {
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        return null;
+      }
+      chunks.push(value);
+    }
+  }
+  return Buffer.concat(chunks, total);
+}
 
 export async function POST(
   req: NextRequest,
@@ -37,9 +59,20 @@ export async function POST(
     return NextResponse.json({ error: 'حجم کل درخواست بیش از ۲۵ مگابایت است.' }, { status: 413 });
   }
 
+  const rawBody = await readBodyWithLimit(req, MAX_REQUEST_BYTES);
+  if (rawBody === null) {
+    return NextResponse.json({ error: 'حجم کل درخواست بیش از ۲۵ مگابایت است.' }, { status: 413 });
+  }
+
   let formData: FormData;
   try {
-    formData = await req.formData();
+    const contentType = req.headers.get('content-type') || '';
+    const boundedReq = new Request(req.url, {
+      method: 'POST',
+      headers: { 'content-type': contentType },
+      body: new Uint8Array(rawBody),
+    });
+    formData = await boundedReq.formData();
   } catch {
     return NextResponse.json({ error: 'فرمت فایل ارسالی نامعتبر است.' }, { status: 400 });
   }
@@ -57,6 +90,12 @@ export async function POST(
 
   if (fileItems.length === 0) {
     return NextResponse.json({ error: 'هیچ فایلی انتخاب نشده است.' }, { status: 400 });
+  }
+  if (fileItems.length > MAX_FILES_PER_REQUEST) {
+    return NextResponse.json(
+      { error: `حداکثر ${MAX_FILES_PER_REQUEST} فایل در هر درخواست مجاز است.` },
+      { status: 400 },
+    );
   }
 
   const existingPhotos = await db

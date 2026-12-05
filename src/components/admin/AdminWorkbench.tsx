@@ -187,7 +187,12 @@ export function AdminWorkbench({
       fetch('/api/admin/locations'),
       fetch('/api/admin/categories'),
     ]);
-    if (locRes.status === 401 || catRes.status === 401) {
+    if (
+      locRes.status === 401 ||
+      locRes.status === 403 ||
+      catRes.status === 401 ||
+      catRes.status === 403
+    ) {
       router.push('/admin/login');
       return;
     }
@@ -466,9 +471,17 @@ export function AdminWorkbench({
   };
 
   const handleLogout = async () => {
-    await fetch('/api/auth/logout', { method: 'POST' });
-    router.push('/admin/login');
-    router.refresh();
+    try {
+      const res = await fetch('/api/auth/logout', { method: 'POST' });
+      if (!res.ok) {
+        setFormError('خروج از حساب با خطا مواجه شد. لطفاً دوباره تلاش کنید.');
+        return;
+      }
+      router.push('/admin/login');
+      router.refresh();
+    } catch {
+      setFormError('خطای ارتباط هنگام خروج از حساب.');
+    }
   };
 
   const filteredLocations = useMemo(() => {

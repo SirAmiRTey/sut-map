@@ -16,6 +16,10 @@ import {
   recordLoginFailure,
 } from '@/lib/rate-limit';
 
+// Precomputed dummy Argon2id hash to equalize timing when username does not exist
+const DUMMY_PASSWORD_HASH =
+  '$argon2id$v=19$m=19456,t=2,p=1$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+
 const loginSchema = z.object({
   username: z.string().min(1).max(64),
   password: z.string().min(1).max(200),
@@ -63,18 +67,14 @@ export async function POST(req: NextRequest) {
     .limit(1);
 
   if (rows.length === 0) {
+    await verifyPassword(DUMMY_PASSWORD_HASH, parsed.data.password);
     recordLoginFailure(ip, normalizedUsername);
     return NextResponse.json({ error: 'نام کاربری یا رمز عبور نادرست است.' }, { status: 401 });
   }
 
   const admin = rows[0];
-  if (!admin.isActive) {
-    recordLoginFailure(ip, normalizedUsername);
-    return NextResponse.json({ error: 'این حساب کاربری غیرفعال شده است.' }, { status: 403 });
-  }
-
   const ok = await verifyPassword(admin.passwordHash, parsed.data.password);
-  if (!ok) {
+  if (!ok || !admin.isActive) {
     recordLoginFailure(ip, normalizedUsername);
     return NextResponse.json({ error: 'نام کاربری یا رمز عبور نادرست است.' }, { status: 401 });
   }

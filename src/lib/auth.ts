@@ -38,46 +38,42 @@ export async function verifyPassword(passwordHash: string, password: string): Pr
 
 export function getClientIpFromHeaders(hdrs: Headers): string {
   if (process.env.TRUST_PROXY === 'true') {
+    const cfIp = hdrs.get('cf-connecting-ip')?.trim();
+    if (cfIp) return cfIp;
     const xRealIp = hdrs.get('x-real-ip')?.trim();
     if (xRealIp) return xRealIp;
     const xff = hdrs.get('x-forwarded-for');
     if (xff) {
-      const first = xff.split(',')[0]?.trim();
-      if (first) return first;
+      // Use the rightmost (proxy-appended) entry rather than the client-spoofable leftmost entry
+      const parts = xff.split(',').map((s) => s.trim()).filter(Boolean);
+      const last = parts[parts.length - 1];
+      if (last) return last;
     }
   }
   return '127.0.0.1';
 }
 
-export function isAllowedOrigin(req: NextRequest): boolean {
-  const origin = req.headers.get('origin');
-  if (!origin) {
-    // Non-browser API tools or same-origin navigation without Origin header
-    const secFetchSite = req.headers.get('sec-fetch-site');
-    if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'none') {
-      return false;
-    }
-    return true;
-  }
+function isOriginAllowedForRequest(originNormalized: string, req: NextRequest): boolean {
+  const trustProxy = process.env.TRUST_PROXY === 'true';
+  const host = (trustProxy ? req.headers.get('x-forwarded-host') : null) || req.headers.get('host');
+  const proto =
+    (trustProxy ? req.headers.get('x-forwarded-proto')?.split(',')[0]?.trim() : null) ||
+    req.nextUrl.protocol.replace(':', '') ||
+    'http';
 
-  let originNormalized: string;
-  try {
-    originNormalized = new URL(origin).origin;
-  } catch {
-    return false;
-  }
-
-  const host = req.headers.get('x-forwarded-host') || req.headers.get('host');
-  const proto = req.headers.get('x-forwarded-proto') || (req.nextUrl.protocol.replace(':', '') || 'http');
   if (host) {
     const expectedSameOrigin = `${proto}://${host}`;
     if (originNormalized === expectedSameOrigin) return true;
-    // Also tolerate http vs https host match if behind local proxy when host matches
-    try {
-      const u = new URL(originNormalized);
-      if (u.host === host) return true;
-    } catch {
-      // ignore
+    // Only tolerate http vs https host match in non-production or when COOKIE_SECURE is explicitly 'false'
+    const allowHttpDowngrade =
+      process.env.NODE_ENV !== 'production' || process.env.COOKIE_SECURE === 'false';
+    if (allowHttpDowngrade) {
+      try {
+        const u = new URL(originNormalized);
+        if (u.host === host) return true;
+      } catch {
+        // ignore
+      }
     }
   }
 
@@ -90,6 +86,35 @@ export function isAllowedOrigin(req: NextRequest): boolean {
   }
 
   return false;
+}
+
+export function isAllowedOrigin(req: NextRequest): boolean {
+  const origin = req.headers.get('origin');
+  if (!origin) {
+    const secFetchSite = req.headers.get('sec-fetch-site');
+    if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'none') {
+      return false;
+    }
+    const referer = req.headers.get('referer');
+    if (referer) {
+      try {
+        const refOrigin = new URL(referer).origin;
+        return isOriginAllowedForRequest(refOrigin, req);
+      } catch {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  let originNormalized: string;
+  try {
+    originNormalized = new URL(origin).origin;
+  } catch {
+    return false;
+  }
+
+  return isOriginAllowedForRequest(originNormalized, req);
 }
 
 export function assertCsrfOrigin(req: NextRequest): NextResponse | null {
@@ -122,8 +147,15 @@ export async function createAdminSession(adminId: number, reqHeaders: Headers): 
   return { token: rawToken, expiresAt };
 }
 
+function isCookieSecure(): boolean {
+  if (process.env.NODE_ENV === 'production') {
+    return process.env.COOKIE_SECURE !== 'false';
+  }
+  return process.env.COOKIE_SECURE === 'true';
+}
+
 export function setSessionCookie(res: NextResponse, token: string, expiresAt: Date): void {
-  const secure = process.env.COOKIE_SECURE === 'true';
+  const secure = isCookieSecure();
   res.cookies.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: 'lax',
@@ -134,7 +166,7 @@ export function setSessionCookie(res: NextResponse, token: string, expiresAt: Da
 }
 
 export function clearSessionCookie(res: NextResponse): void {
-  const secure = process.env.COOKIE_SECURE === 'true';
+  const secure = isCookieSecure();
   res.cookies.set(SESSION_COOKIE_NAME, '', {
     httpOnly: true,
     sameSite: 'lax',

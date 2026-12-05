@@ -1,14 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { eq } from 'drizzle-orm';
+import { and, eq, ne } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '@/db';
-import { admins } from '@/db/schema';
+import { admins, adminSessions } from '@/db/schema';
 import {
   assertCsrfOrigin,
+  getClientIpFromHeaders,
   hashPassword,
+  hashSessionToken,
   requireAdminApi,
+  SESSION_COOKIE_NAME,
   verifyPassword,
 } from '@/lib/auth';
+import {
+  checkPasswordChangeRateLimit,
+  clearPasswordChangeFailures,
+  recordPasswordChangeFailure,
+} from '@/lib/rate-limit';
 
 const changePwSchema = z.object({
   currentPassword: z.string().min(1),
@@ -22,6 +30,16 @@ export async function POST(req: NextRequest) {
 
   const { admin, errorResponse } = await requireAdminApi();
   if (errorResponse) return errorResponse;
+
+  const ip = getClientIpFromHeaders(req.headers);
+  const rlKey = `${admin.id}::${ip}`;
+  const rl = checkPasswordChangeRateLimit(rlKey);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'تعداد تلاش‌های ناموفق بیش از حد مجاز است. لطفاً دقایقی دیگر تلاش کنید.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } },
+    );
+  }
 
   let body: unknown;
   try {
@@ -49,11 +67,24 @@ export async function POST(req: NextRequest) {
 
   const validCurrent = await verifyPassword(dbAdmin.passwordHash, parsed.data.currentPassword);
   if (!validCurrent) {
+    recordPasswordChangeFailure(rlKey);
     return NextResponse.json({ error: 'رمز عبور فعلی نادرست است.' }, { status: 401 });
   }
 
+  clearPasswordChangeFailures(rlKey);
   const newHash = await hashPassword(parsed.data.newPassword);
   await db.update(admins).set({ passwordHash: newHash }).where(eq(admins.id, admin.id));
+
+  // Invalidate all other sessions for this admin
+  const currentRawToken = req.cookies.get(SESSION_COOKIE_NAME)?.value;
+  if (currentRawToken) {
+    const currentHash = hashSessionToken(currentRawToken);
+    await db
+      .delete(adminSessions)
+      .where(and(eq(adminSessions.adminId, admin.id), ne(adminSessions.id, currentHash)));
+  } else {
+    await db.delete(adminSessions).where(eq(adminSessions.adminId, admin.id));
+  }
 
   return NextResponse.json({ ok: true }, { status: 200 });
 }

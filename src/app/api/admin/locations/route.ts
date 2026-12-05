@@ -30,7 +30,7 @@ const createLocationSchema = z.object({
   priority: z.number().int().min(0).max(100).default(50),
   description: z.string().max(4000).nullable().optional(),
   is_published: z.boolean().default(true),
-  aliases: z.array(z.string()).optional(),
+  aliases: z.array(z.string().trim().max(120)).max(50).optional(),
 });
 
 export async function GET() {

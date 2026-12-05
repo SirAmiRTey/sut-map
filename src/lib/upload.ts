@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { constants as fsConstants } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
@@ -9,7 +10,8 @@ sharp.concurrency(2);
 
 export const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB per file
 export const MAX_REQUEST_BYTES = 25 * 1024 * 1024; // 25 MB request
-export const MAX_INPUT_PIXELS = 40_000_000; // 40 MP decompression bomb guard
+export const MAX_FILES_PER_REQUEST = 10;
+export const MAX_INPUT_PIXELS = 25_000_000; // 25 MP decompression bomb guard
 
 const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
@@ -24,9 +26,7 @@ export function getUploadsRoot(): string {
 export async function ensureUploadsDirWritable(): Promise<void> {
   const root = getUploadsRoot();
   await fs.mkdir(root, { recursive: true });
-  const probePath = path.join(root, `.health-probe-${crypto.randomUUID()}.tmp`);
-  await fs.writeFile(probePath, 'ok', 'utf-8');
-  await fs.unlink(probePath);
+  await fs.access(root, fsConstants.W_OK);
 }
 
 export class UploadValidationError extends Error {
@@ -67,7 +67,7 @@ export async function processAndStorePhoto(
   } catch (err) {
     const msg = err instanceof Error ? err.message : '';
     if (msg.toLowerCase().includes('pixel limit') || msg.toLowerCase().includes('exceeds')) {
-      throw new UploadValidationError('ابعاد تصویر بیش از حد مجاز (۴۰ مگاپیکسل) است.', 422);
+      throw new UploadValidationError('ابعاد تصویر بیش از حد مجاز (۲۵ مگاپیکسل) است.', 422);
     }
     throw new UploadValidationError('فایل تصویر خراب یا نامعتبر است.', 415);
   }
@@ -76,7 +76,7 @@ export async function processAndStorePhoto(
     throw new UploadValidationError('ابعاد تصویر قابل خواندن نیست.', 415);
   }
   if (metadata.width * metadata.height > MAX_INPUT_PIXELS) {
-    throw new UploadValidationError('ابعاد تصویر بیش از حد مجاز (۴۰ مگاپیکسل) است.', 422);
+    throw new UploadValidationError('ابعاد تصویر بیش از حد مجاز (۲۵ مگاپیکسل) است.', 422);
   }
 
   const id = crypto.randomUUID();
@@ -92,20 +92,22 @@ export async function processAndStorePhoto(
   const thumbAbs = path.join(uploadsRoot, thumbKey);
 
   try {
-    const displayInfo = await sharp(buffer, { limitInputPixels: MAX_INPUT_PIXELS })
-      .rotate()
+    const pipeline = sharp(buffer, { limitInputPixels: MAX_INPUT_PIXELS }).rotate();
+
+    const displayInfo = await pipeline
+      .clone()
       .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
       .webp({ quality: 84 })
       .toFile(displayAbs);
 
-    await sharp(buffer, { limitInputPixels: MAX_INPUT_PIXELS })
-      .rotate()
+    await pipeline
+      .clone()
       .resize({ width: 480, height: 480, fit: 'inside', withoutEnlargement: true })
       .webp({ quality: 80 })
       .toFile(thumbAbs);
 
-    const blurBuf = await sharp(buffer, { limitInputPixels: MAX_INPUT_PIXELS })
-      .rotate()
+    const blurBuf = await pipeline
+      .clone()
       .resize({ width: 20, height: 20, fit: 'inside', withoutEnlargement: true })
       .webp({ quality: 60 })
       .toBuffer();
@@ -158,4 +160,13 @@ export function resolveSafeUploadPath(segments: string[]): string | null {
     return null;
   }
   return resolved;
+}
+
+export async function verifyUploadRealPath(resolvedPath: string): Promise<string | null> {
+  const realRoot = await fs.realpath(getUploadsRoot());
+  const realTarget = await fs.realpath(resolvedPath);
+  if (!realTarget.startsWith(realRoot + path.sep)) {
+    return null;
+  }
+  return realTarget;
 }

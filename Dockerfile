@@ -25,11 +25,11 @@ RUN groupadd --system --gid 1001 nodejs \
   && useradd --system --uid 1001 --gid nodejs nextjs
 
 COPY --from=builder /app/public ./public
-COPY --from=builder --chown=1001:1001 /app/.next/standalone ./
-COPY --from=builder --chown=1001:1001 /app/.next/static ./.next/static
-COPY --from=builder --chown=1001:1001 /app/data/official-map-seed.json ./data/official-map-seed.json
-COPY --from=builder --chown=1001:1001 /app/src/db/migrations ./src/db/migrations
-COPY --from=builder --chown=1001:1001 /app/dist-cli ./dist-cli
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/data/official-map-seed.json ./data/official-map-seed.json
+COPY --from=builder /app/src/db/migrations ./src/db/migrations
+COPY --from=builder /app/dist-cli ./dist-cli
 
 RUN mkdir -p /var/lib/mapche/uploads && chown -R 1001:1001 /var/lib/mapche
 
@@ -39,4 +39,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=5 \
   CMD node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
-CMD ["node", "server.js"]
+CMD ["node", "--max-old-space-size=512", "server.js"]
