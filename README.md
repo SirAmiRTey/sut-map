@@ -4,10 +4,14 @@
 
 # مپ شریف — `sut-map`
 
-### نقشه تعاملی، زنده و ضدحمله پردیس دانشگاه صنعتی شریف با هویت بصری Leonida / GTA
+**Interactive full-stack campus map & PWA for Sharif University of Technology**  
+نقشه تعاملی، زنده و ضدحمله پردیس دانشگاه صنعتی شریف با هویت بصری Leonida / GTA
 
 <p>
   <a href="https://sut-map.noxt.ir"><img src="https://img.shields.io/badge/Live-sut--map.noxt.ir-00E5FF?style=for-the-badge&logo=cloudflare&logoColor=07090F" alt="Live Demo" /></a>
+  <a href="https://github.com/SirAmiRTey/sut-map/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/SirAmiRTey/sut-map/ci.yml?style=for-the-badge&label=CI" alt="CI Status" /></a>
+  <a href="https://siramirtey.ir/projects/sut-map"><img src="https://img.shields.io/badge/Case_Study-siramirtey.ir-FF1E56?style=for-the-badge" alt="Case Study" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Next.js-15-090B12?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 15" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
   <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL 16" />
@@ -219,3 +223,9 @@ pnpm test:e2e    # تست‌های جامع Playwright در موبایل، دس�
    docker exec mapche-prod-app node dist-cli/seed.cjs
    ```
 4. کپی [`nginx/security-headers.conf`](nginx/security-headers.conf) در `/etc/nginx/snippets/security-headers.conf`، اتصال سایت از قالب [`nginx/mapche.conf.template`](nginx/mapche.conf.template) و دریافت گواهی SSL با Certbot.
+
+---
+
+## لایسنس
+
+این پروژه تحت مجوز [MIT](LICENSE) منتشر شده است.
